@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>طلب إضافة أو تعديل</title>
+<style>body{font-family:system-ui,Tahoma;background:#f3f7f8;margin:0;padding:16px;color:#123}form{max-width:460px;margin:auto;background:#fff;border-radius:20px;padding:18px}h1{font-size:1.2rem;color:#0f4c5c}
+input,select,textarea,button{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:13px;margin:6px 0;border:1px solid #cdd;border-radius:14px}button{background:#1a9e5c;color:#fff;border:0;font-weight:700}[hidden]{display:none}</style></head>
+<body><form id="f"><h1>🏘️ دليل الفردوس: طلب إضافة أو تعديل</h1>
+<select id="t"><option value="add">إضافة خدمة أو محل</option><option value="edit">تعديل رقم خدمة موجودة</option><option value="group">إضافة جروب</option><option value="delgroup">حذف جروب</option></select>
+<input id="name" list="names" placeholder="الاسم"><datalist id="names"></datalist>
+<input id="phone" type="tel" placeholder="رقم التليفون">
+<select id="cat"><option value="">اختار القسم</option></select>
+<input id="link" type="url" placeholder="رابط الجروب https://..." hidden>
+<textarea id="note" rows="2" placeholder="تفاصيل (اختياري)"></textarea>
+<input id="by" placeholder="اسمك (اختياري)">
+<button>إرسال بالواتساب</button></form>
+<script>
+const $=id=>document.getElementById(id);
+function show(){const t=$('t').value,g=t==='group'||t==='delgroup';$('phone').hidden=g;$('cat').hidden=t!=='add';$('link').hidden=!g;$('link').required=g;$('name').required=t!=='delgroup';$('phone').required=t==='edit';}
+$('t').onchange=show;show();
+fetch('data-2026.json').then(r=>r.json()).then(d=>{
+  const s=d.items.filter(i=>i.type!=='group');
+  s.forEach(i=>$('names').append(new Option(i.name)));
+  [...new Set(s.map(i=>i.category))].forEach(c=>$('cat').append(new Option((d.categoryNames||{})[c]||c,c)));
+}).catch(()=>{});
+$('f').onsubmit=e=>{
+  e.preventDefault();
+  const d={i:Date.now().toString(36)+Math.random().toString(36).slice(2,6),t:$('t').value};
+  ['name','phone','cat','link','note','by'].forEach(k=>{if(!$(k).hidden)d[k]=$(k).value.trim();});
+  const code=btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(d)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+  const link=new URL('index.html',location.href).href+'#req='+code;
+  const to=(new URLSearchParams(location.search).get('to')||'').replace(/\D/g,'');
+  const msg='طلب جديد لدليل الفردوس 🔔\n'+[$('t').selectedOptions[0].text,d.name,d.phone,d.link,d.note,d.by].filter(Boolean).join('\n')+'\n\nللموافقة (للإدارة):\n'+link;
+  location.href='https://wa.me/'+to+'?text='+encodeURIComponent(msg);
+};
+</script></body></html>

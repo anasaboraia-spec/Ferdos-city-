@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f4c5c" />
+  <title>دليل مدينة الفردوس 2026</title>
+  <link rel="manifest" href="manifest.json" />
+  <style>
+    :root {
+      --primary: #0f4c5c; --primary-dark: #093540; --accent: #e36414; --danger: #c62828;
+      --bg: #f3f6f7; --card: #ffffff; --text: #1b262c; --muted: #5c6f78; --border: #e1e8eb;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 88px; }
+    header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff; padding: 14px 16px; position: sticky; top: 0; z-index: 20; box-shadow: 0 3px 12px rgba(0,0,0,.14);
+      display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    }
+    .header-text { flex: 1; min-width: 190px; }
+    header h1 { margin: 0; font-size: 1.12rem; }
+    header p { margin: 3px 0 0; font-size: .8rem; opacity: .92; }
+    .live-clock {
+      background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.28);
+      border-radius: 12px; padding: 6px 10px; text-align: center; line-height: 1.25; white-space: nowrap;
+    }
+    .live-clock .date { display: block; font-size: .72rem; opacity: .92; }
+    .live-clock .time { display: block; font-size: .88rem; font-weight: 700; direction: ltr; }
+    .back-btn {
+      background: rgba(255,255,255,.16); color: #fff; border: 1px solid rgba(255,255,255,.35);
+      border-radius: 10px; padding: 8px 12px; font-size: .86rem; font-weight: 700; cursor: pointer;
+      white-space: nowrap;
+    }
+    .container { max-width: 960px; margin: auto; padding: 14px; }
+    .welcome-card {
+      background: linear-gradient(120deg, #ffffff, #e9f3f5); border: 1px solid #c9dfe4;
+      border-right: 5px solid var(--primary); border-radius: 16px; padding: 14px 16px; margin-bottom: 12px;
+    }
+    .welcome-card h2 { margin: 0 0 4px; font-size: 1.05rem; color: var(--primary); }
+    .welcome-card p { margin: 0; font-size: .88rem; line-height: 1.5; }
+    .alert-box { background: #fff8eb; border: 1px solid #f5d08a; border-radius: 14px; padding: 11px 14px; margin-bottom: 12px; font-size: .88rem; }
+    .search-box input { width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border); font-size: .95rem; background: #fff; outline: none; margin-bottom: 12px; }
+    .section-title { margin: 10px 0; font-size: .98rem; color: var(--primary); font-weight: 700; display:flex; justify-content:space-between; align-items:center; }
+    .icons-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin-bottom: 16px; }
+    @media (min-width: 640px) { .icons-grid { grid-template-columns: repeat(5, 1fr); } }
+    @media (min-width: 820px) { .icons-grid { grid-template-columns: repeat(6, 1fr); } }
+    .service-tile {
+      background: var(--card); border: 1.5px solid var(--border); border-radius: 14px; padding: 12px 6px;
+      text-align: center; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 6px;
+      box-shadow: 0 2px 6px rgba(0,0,0,.04); transition: transform .12s ease, border-color .12s ease;
+    }
+    .service-tile:active { transform: scale(.97); }
+    .service-tile .icon { width: 42px; height: 42px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.35rem; background: #edf5f7; }
+    .service-tile .label { font-size: .76rem; font-weight: 700; color: var(--text); line-height: 1.25; }
+    .service-tile .count { font-size: .68rem; color: var(--muted); }
+    .service-tile.emergency .icon { background: #fdecec; }
+    .service-tile.feedback-tile { border-color: #f3c49b; background: #fffaf5; }
+    .service-tile.feedback-tile .icon { background: #ffe8d4; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 14px; margin-bottom: 12px; }
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .badge { font-size: .74rem; background: #e8f1f3; color: var(--primary); padding: 4px 10px; border-radius: 8px; font-weight: 700; white-space: nowrap; }
+    .badge.emergency { background: #fdecec; color: var(--danger); }
+    .badge.note { background: #fff1e4; color: #b54b09; }
+    .menu-box { background: #f8fafb; border-radius: 10px; padding: 10px; margin-top: 10px; font-size: .85rem; white-space: pre-line; border: 1px dashed #d3dfe4; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .btn { text-decoration: none; border: none; border-radius: 10px; padding: 9px 12px; font-size: .83rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+    .btn-call { background: var(--primary); color: #fff; }
+    .btn-wa { background: #1ea952; color: #fff; }
+    .btn-map { background: #1a73e8; color: #fff; }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-danger { background: #fdecec; color: var(--danger); border: 1px solid #f5c2c2; }
+    .btn-light { background: #eef3f5; color: var(--text); }
+    input, select, textarea { width: 100%; padding: 10px; border-radius: 10px; border: 1px solid var(--border); margin-bottom: 10px; font-size: .9rem; background: #fff; }
+    .nav { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; border-top: 1px solid var(--border); display: flex; justify-content: space-around; padding: 8px 4px; z-index: 30; }
+    .nav button { background: none; border: none; color: var(--muted); font-size: .8rem; display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; }
+    .nav button.active { color: var(--primary); font-weight: 700; }
+    .hidden { display: none; }
+    .admin-item-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; background: #fafcfc; flex-wrap: wrap; }
+    .admin-item-info { flex: 1; min-width: 180px; }
+    .admin-item-info strong { display: block; font-size: .92rem; }
+    .admin-item-info span { font-size: .8rem; color: var(--muted); }
+    .edit-banner { background: #fff3e6; border: 1px solid #f5c592; border-radius: 10px; padding: 8px 12px; margin-bottom: 10px; font-size: .85rem; color: #9a4006; font-weight: 600; display: flex; justify-content: space-between; align-items: center; }
+    .move-select { width: auto; min-width: 145px; margin-bottom: 0; padding: 6px 8px; font-size: .8rem; }
+    header { border-radius: 0 0 24px 24px; }
+    .card { border-radius: 20px; box-shadow: 0 4px 16px rgba(15,76,92,.07); }
+    .service-tile { border-radius: 20px; border-color: transparent; box-shadow: 0 4px 14px rgba(15,76,92,.08); }
+    .service-tile.fav-tile { background: #fffbea; }
+    .search-box input { border-radius: 18px; padding: 15px 16px; font-size: 16px; box-shadow: 0 4px 16px rgba(15,76,92,.08); }
+    .sos { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; margin-bottom: 10px; }
+    .sos a { background: #fdecec; color: var(--danger); border-radius: 14px; padding: 8px 2px; text-align: center; text-decoration: none; }
+    .sos b { display: block; font-size: 1rem; } .sos span { font-size: .68rem; font-weight: 700; }
+    .fav { background: none; border: none; font-size: 1.6rem; cursor: pointer; color: #d99a00; min-width: 44px; min-height: 44px; }
+    .card strong { display: block; margin-bottom: 2px; } .card .badge { display: inline-block; margin-top: 6px; white-space: normal; }
+    .num { display: inline-flex; gap: 6px; margin: 3px 0; }
+    .num a { text-decoration: none; background: #e8f1f3; color: var(--primary); border-radius: 8px; padding: 4px 9px; font-weight: 700; }
+    .num a.w { background: #e3f6e9; color: #137a38; }
+    body:not(.admin) .admin-only { display: none !important; }
+  </style>
+</head>
+<body>
+  <header>
+    <button type="button" id="backToHomeBtn" class="back-btn hidden" onclick="goHome()">← الرئيسية</button>
+    <div class="header-text">
+      <h1 id="headerTitle">🏘️ دليل مدينة الفردوس 2026</h1>
+      <p id="headerSub">كل خدمات المدينة • أرقام التليفونات • اللوكيشن للأدمن • جروبات</p>
+    </div>
+    <div class="live-clock" aria-live="polite">
+      <span class="date" id="liveDate">--</span>
+      <span class="time" id="liveTime">--:--:--</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- الرئيسية -->
+    <section id="tab-home">
+      <div class="welcome-card">
+        <h2>أهلاً وسهلاً بسكان مدينة الفردوس 🌟</h2>
+        <p>اضغط على أي أيقونة خدمة للدخول إلى صفحتها وقوائمها بالكامل، ثم ارجع للرئيسية بضغطة واحدة.</p>
+      </div>
+      <div id="reqBox"></div>
+      <div id="alerts-area"></div>
+      <div class="search-box">
+        <input id="homeSearchInput" type="search" placeholder="🔎 ابحث بالاسم أو التخصص أو الرقم..." oninput="renderHomeResults()" />
+      </div>
+      <div id="homeResults"></div>
+      <div id="browseArea">
+      <div class="sos"><a href="tel:122"><b>122</b><span>النجدة</span></a><a href="tel:123"><b>123</b><span>الإسعاف</span></a><a href="tel:180"><b>180</b><span>المطافئ</span></a><a href="tel:121"><b>121</b><span>الكهرباء</span></a><a href="tel:129"><b>129</b><span>الغاز</span></a></div>
+      <div class="section-title">
+        <span>أقسام الخدمات</span>
+        <span style="font-size:.82rem;color:var(--muted);font-weight:600;">اختر قسماً</span>
+      </div>
+      <div class="icons-grid" id="serviceIconsGrid"></div>
+      </div>
+    </section>
+
+    <!-- صفحة القسم -->
+    <section id="tab-category" class="hidden">
+      <div class="welcome-card" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+        <div>
+          <h2 id="catPageTitle">القسم</h2>
+          <p id="catPageCount">0 خدمة</p>
+        </div>
+        <button type="button" class="btn btn-light" onclick="goHome()">🏠 العودة للرئيسية</button>
+      </div>
+      <div class="search-box">
+        <input id="catSearchInput" type="search" placeholder="ابحث داخل هذا القسم..." oninput="renderCategoryPage()" />
+      </div>
+      <div id="catItemsList"></div>
+    </section>
+
+    <!-- صفحة ملاحظات العملاء (تعديلات واستفسارات) -->
+    <section id="tab-feedback" class="hidden">
+      <div class="welcome-card" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+        <div>
+          <h2>📝 ملاحظات العملاء (تعديلات واستفسارات)</h2>
+          <p>لو عندك رقم اتغير، محل اتنقل، أو استفسار عن خدمة اكتبه هنا، وهيفتح لك واتساب عشان تبعته للإدارة.</p>
+        </div>
+        <button type="button" class="btn btn-light" onclick="goHome()">🏠 العودة للرئيسية</button>
+      </div>
+
+      <div class="card">
+        <h3>إرسال ملاحظة أو طلب تعديل</h3>
+        <select id="fbType">
+          <option value="تعديل رقم / عنوان">تعديل رقم / عنوان</option>
+          <option value="نقل محل لقسم آخر">نقل محل لقسم آخر</option>
+          <option value="إضافة خدمة جديدة">إضافة خدمة جديدة</option>
+          <option value="استفسار">استفسار</option>
+        </select>
+        <input id="fbName" placeholder="اسمك (اختياري)" />
+        <input id="fbPhone" placeholder="رقم هاتفك أو رقم الخدمة المقصودة (اختياري)" />
+        <select id="fbCategory"></select>
+        <textarea id="fbMessage" rows="3" placeholder="اكتب الملاحظة أو التعديل أو الاستفسار بالتفصيل..."></textarea>
+        <button type="button" class="btn btn-accent" onclick="submitFeedback()">إرسال بالواتساب</button>
+      </div>
+
+      <div class="card admin-only">
+        <h3>📋 الملاحظات المسجلة</h3>
+        <div id="feedbackList"></div>
+      </div>
+    </section>
+
+    <!-- الجروبات -->
+    <section id="tab-groups" class="hidden">
+      <div class="welcome-card">
+        <h2>💬 جروبات الواتساب والتوصيل — مدينة الفردوس</h2>
+        <p>انضم للجروبات الخدمية وجروبات الطيارين والتوصيل مباشرة، أو أضف/احذف جروب بالرابط.</p>
+      </div>
+
+      <div class="card admin-only">
+        <h3>➕ إضافة جروب بالرابط</h3>
+        <input id="grpNameInput" placeholder="اسم الجروب (مثال: جروب سكان الفردوس)" />
+        <input id="grpLinkInput" type="url" placeholder="رابط الجروب (https://chat.whatsapp.com/...)" />
+        <textarea id="grpNoteInput" rows="2" placeholder="وصف مختصر (اختياري)..."></textarea>
+        <div class="actions">
+          <button type="button" class="btn btn-accent" onclick="addGroupByLink()">➕ إضافة الجروب</button>
+        </div>
+      </div>
+
+      <div class="card admin-only">
+        <h3>🗑️ إلغاء جروب بالرابط</h3>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <input id="grpRemoveLinkInput" style="margin-bottom:0;flex:1;min-width:200px;" placeholder="الصق رابط الجروب المراد إلغاؤه..." />
+          <button type="button" class="btn btn-danger" onclick="removeGroupByLink()">🗑️ إلغاء بالرابط</button>
+        </div>
+      </div>
+
+      <div id="groupsList"></div>
+    </section>
+
+    <!-- الإعدادات والتعديل كأيقونات -->
+    <section id="tab-admin" class="hidden">
+      <div id="adminHomeView">
+        <div class="welcome-card">
+          <h2>⚙️ لوحة التعديل والإعدادات (أيقونات)</h2>
+          <p>اختر أيقونة القسم لفتح خدماته وتعديلها أو نقل محل من قسم لآخر، أو راجع ملاحظات العملاء.</p>
+        </div>
+        <div class="icons-grid" id="adminIconsGrid"></div>
+
+        <div class="card">
+          <h3>📦 نشر التحديثات للسكان</h3>
+          <p style="font-size:.85rem;">عدّل ← «تصدير JSON» ← ارفع ملف data-2026.json على GitHub مكان القديم.</p>
+          <label style="font-size:.85rem;">رقم واتساب الإدارة (لاستقبال الملاحظات)
+            <input id="adminWa" type="tel" placeholder="01xxxxxxxxx" onchange="saveAdminWa(this.value)" /></label>
+          <div class="actions"><button type="button" class="btn btn-wa" onclick="shareRequestLink()">🔗 ابعت للسكان لينك الطلبات</button></div>
+          <textarea id="reqPaste" rows="2" placeholder="لو لينك الطلب ما فتحش التطبيق، الصق الرسالة هنا"></textarea>
+          <div class="actions"><button type="button" class="btn btn-light" onclick="pasteReq()">📥 إضافة الطلب</button></div>
+          <div class="actions">
+            <button type="button" class="btn btn-call" onclick="exportJSON()">تصدير JSON</button>
+            <button type="button" class="btn btn-light" onclick="document.getElementById('importFile').click()">استيراد JSON</button>
+            <button type="button" class="btn btn-light" onclick="resetDemo()">استعادة بيانات 2026</button>
+            <input id="importFile" type="file" accept=".json" class="hidden" onchange="importJSON(event)" />
+          </div>
+        </div>
+      </div>
+
+      <div id="adminCategoryView" class="hidden">
+        <div class="welcome-card" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+          <div>
+            <h2 id="adminCatTitle">تعديل القسم</h2>
+            <p id="adminCatCount">0 عنصر</p>
+          </div>
+          <div class="actions" style="margin-top:0;">
+            <button type="button" id="renameCatBtn" class="btn btn-light" onclick="renameCurrentCategory()">✏️ تعديل اسم القائمة</button>
+            <button type="button" id="toggleHideCatBtn" class="btn btn-danger" onclick="toggleHideCurrentCategory()">🚫 إلغاء القائمة</button>
+            <button type="button" class="btn btn-light" onclick="backToAdminIcons()">← أيقونات التعديل</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 id="formHeading">➕ إضافة / تعديل عنصر</h3>
+          <div id="editBanner" class="edit-banner hidden">
+            <span id="editBannerText">جاري تعديل عنصر...</span>
+            <button type="button" class="btn btn-light" style="padding:4px 8px;font-size:.78rem;" onclick="cancelEdit()">إلغاء التعديل</button>
+          </div>
+          <select id="fType">
+            <option value="service">خدمة / محل / مكان</option>
+            <option value="group">جروب واتساب / توصيل</option>
+            <option value="alert">تنبيه / إعلان عاجل</option>
+          </select>
+          <input id="fName" placeholder="الاسم" />
+          <select id="fCategory"></select>
+          <input id="fPhone" placeholder="رقم الهاتف" />
+          <div style="display:flex;gap:8px;align-items:center;margin-bottom:10px;">
+            <input id="fMapUrl" style="margin-bottom:0;flex:1;" placeholder="📍 رابط اللوكيشن (اختياري)" />
+            <button type="button" class="btn btn-light" style="white-space:nowrap;" onclick="useCurrentGPS()">📡 موقعي الحالي</button>
+            <button type="button" class="btn btn-light" onclick="document.getElementById('fMapUrl').value=''" aria-label="مسح اللوكيشن">✖</button>
+          </div>
+          <input id="fLink" placeholder="رابط واتساب / منيو (اختياري)" />
+          <textarea id="fMenu" rows="3" placeholder="العنوان / التفاصيل / أرقام إضافية / نص التنبيه..."></textarea>
+          <div class="actions">
+            <button type="button" id="saveBtn" class="btn btn-accent" onclick="saveForm()">حفظ في الدليل</button>
+            <button type="button" id="cancelEditBtn" class="btn btn-light hidden" onclick="cancelEdit()">إلغاء</button>
+          </div>
+        </div>
+
+        <div class="card" id="adminItemsCard">
+          <h3>🛠️ عناصر القسم (تعديل شامل / نقل لقسم آخر / حذف)</h3>
+          <input id="adminSearch" type="search" placeholder="ابحث داخل هذا القسم..." oninput="renderAdminCategoryItems()" />
+          <div id="adminItemsList"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="nav">
+    <button class="active" data-tab="home" onclick="switchTab('home', this)">🏠 الرئيسية</button>
+    <button data-tab="feedback" onclick="switchTab('feedback', this)">📝 الملاحظات</button>
+    <button data-tab="groups" onclick="switchTab('groups', this)">💬 الجروبات</button>
+    <button class="admin-only" data-tab="admin" onclick="switchTab('admin', this)">⚙️ الإعدادات</button>
+  </nav>
+
+  <script>
+    const STORAGE_KEY = 'ferdous_guide_data_2026_v12';
+    const SERVICE_TILES = [{"key": "الكل", "label": "الكل", "icon": "✨"}, {"key": "ماكينات صرافة", "label": "ماكينات صرافة", "icon": "🏧", "emergency": false}, {"key": "أمن المدينة", "label": "أمن المدينة", "icon": "🛡️", "emergency": false}, {"key": "أرقام طوارئ ونجدة", "label": "أرقام طوارئ ونجدة", "icon": "🚨", "emergency": true}, {"key": "عيادات", "label": "عيادات", "icon": "🏥", "emergency": false}, {"key": "135 أ جيش", "label": "135 أ جيش", "icon": "📌", "emergency": false}, {"key": "تمريض", "label": "تمريض", "icon": "🩺", "emergency": false}, {"key": "صيدليات", "label": "صيدليات", "icon": "💊", "emergency": false}, {"key": "ش انس ابن مالك", "label": "ش انس ابن مالك", "icon": "📌", "emergency": false}, {"key": "معامل تحاليل", "label": "معامل تحاليل", "icon": "🧪", "emergency": false}, {"key": "أسماك", "label": "أسماك", "icon": "🐟", "emergency": false}, {"key": "رنجة وفسيخ", "label": "رنجة وفسيخ", "icon": "🐠", "emergency": false}, {"key": "فراخ وطيور", "label": "فراخ وطيور", "icon": "🍗", "emergency": false}, {"key": "جزارة", "label": "جزارة", "icon": "🥩", "emergency": false}, {"key": "ألبان", "label": "ألبان", "icon": "🥛", "emergency": false}, {"key": "محلات خضار", "label": "محلات خضار", "icon": "🥦", "emergency": false}, {"key": "بقالة وسوبر ماركت", "label": "بقالة وسوبر ماركت", "icon": "🛒", "emergency": false}, {"key": "عطارة", "label": "عطارة", "icon": "🌿", "emergency": false}, {"key": "مغسلة ملابس", "label": "مغسلة ملابس", "icon": "🧺", "emergency": false}, {"key": "مكتبات", "label": "مكتبات", "icon": "📚", "emergency": false}, {"key": "للطباعه وتغليف", "label": "للطباعه وتغليف", "icon": "📌", "emergency": false}, {"key": "توصيل ودليفري", "label": "توصيل ودليفري", "icon": "🛵", "emergency": false}, {"key": "فنيين المدينة", "label": "فنيين المدينة", "icon": "👷", "emergency": false}, {"key": "كهربائي", "label": "كهربائي", "icon": "⚡", "emergency": false}, {"key": "صيانة أجهزة", "label": "صيانة أجهزة", "icon": "🔌", "emergency": false}, {"key": "تكييفات", "label": "تكييفات", "icon": "❄️", "emergency": false}, {"key": "ترزي وخياطة", "label": "ترزي وخياطة", "icon": "🧵", "emergency": false}, {"key": "نجار", "label": "نجار", "icon": "🪚", "emergency": false}, {"key": "مراكز صيانة سيارات", "label": "مراكز صيانة سيارات", "icon": "🚗", "emergency": false}, {"key": "فلاتر مياه", "label": "فلاتر مياه", "icon": "💧", "emergency": false}, {"key": "أنابيب غاز", "label": "أنابيب غاز", "icon": "🔥", "emergency": false}, {"key": "فني دش", "label": "فني دش", "icon": "📡", "emergency": false}, {"key": "سباكة", "label": "سباكة", "icon": "🔧", "emergency": false}, {"key": "صيانة سخانات", "label": "صيانة سخانات", "icon": "♨️", "emergency": false}, {"key": "نقل وتروسيكل", "label": "نقل وتروسيكل", "icon": "🚚", "emergency": false}, {"key": "مراكز تخاطب", "label": "مراكز تخاطب", "icon": "🗣️", "emergency": false}, {"key": "تصوير", "label": "تصوير", "icon": "📷", "emergency": false}, {"key": "طباعة ودعاية", "label": "طباعة ودعاية", "icon": "🖨️", "emergency": false}, {"key": "تنظيف منازل", "label": "تنظيف منازل", "icon": "🧹", "emergency": false}, {"key": "مطاعم", "label": "مطاعم", "icon": "🍽️", "emergency": false}, {"key": "حلويات", "label": "حلويات", "icon": "🍰", "emergency": false}, {"key": "مخابز", "label": "مخابز", "icon": "🥖", "emergency": false}, {"key": "أكل بيتي وتسوية", "label": "أكل بيتي وتسوية", "icon": "🍲", "emergency": false}, {"key": "عصائر", "label": "عصائر", "icon": "🥤", "emergency": false}, {"key": "مقليات ومحمصات", "label": "مقليات ومحمصات", "icon": "🥜", "emergency": false}, {"key": "هاند ميد", "label": "هاند ميد", "icon": "🎨", "emergency": false}, {"key": "تحفيظ قرآن", "label": "تحفيظ قرآن", "icon": "📖", "emergency": false}, {"key": "موبايلات", "label": "موبايلات", "icon": "📱", "emergency": false}, {"key": "محلات متنوعة", "label": "محلات متنوعة", "icon": "🏪", "emergency": false}, {"key": "منظفات", "label": "منظفات", "icon": "🧴", "emergency": false}, {"key": "خدمات الوفاة", "label": "خدمات الوفاة", "icon": "🕊️", "emergency": false}, {"key": "جيم ولياقة", "label": "جيم ولياقة", "icon": "🏋️", "emergency": false}, {"key": "أكاديميات ورياضة", "label": "أكاديميات ورياضة", "icon": "🏅", "emergency": false}, {"key": "حضانات ودروس", "label": "حضانات ودروس", "icon": "🎒", "emergency": false}, {"key": "مدرسين ودروس", "label": "مدرسين ودروس", "icon": "👨‍🏫", "emergency": false}, {"key": "كوافيرات وتجميل", "label": "كوافيرات وتجميل", "icon": "💇", "emergency": false}, {"key": "الجهاز التنفيذي", "label": "الجهاز التنفيذي", "icon": "🏛️", "emergency": false}, {"key": "محلات", "label": "محلات", "icon": "🏪"}, {"key": "ملابس وأزياء", "label": "ملابس وأزياء", "icon": "👗"}, {"key": "عطور ومستحضرات", "label": "عطور ومستحضرات", "icon": "🧴"}, {"key": "بصريات", "label": "بصريات", "icon": "👓"}];
+    const DEFAULT_DATA = {"alerts": [{"id": "a1", "title": "دليل أرقام الفردوس 2026 (v9)", "text": "تمت إضافة أيقونة ملاحظات العملاء (تعديلات واستفسارات) وعرض التاريخ والوقت بتحديث تلقائي في الواجهة."}], "items": [{"id": 1, "type": "service", "category": "ماكينات صرافة", "name": "ATM البنك الأهلي", "phone": "", "phones": [], "mapUrl": "https://maps.google.com/?q=29.927,31.015", "link": "", "menu": "بجوار المول التجاري • متاحة 24 ساعة"}, {"id": 2, "type": "service", "category": "أمن المدينة", "name": "غرفة عمليات أمن المدينة", "phone": "", "phones": [], "mapUrl": "", "link": "", "menu": "متاح 24 ساعة لبلاغات الأمن والبوابات"}, {"id": 3, "type": "service", "category": "أرقام طوارئ ونجدة", "name": "شرطة النجدة", "phone": "122", "phones": ["122"], "mapUrl": "", "link": "", "menu": "طوارئ أمنية على مدار الساعة"}, {"id": 4, "type": "service", "category": "أرقام طوارئ ونجدة", "name": "الإسعاف المصري", "phone": "123", "phones": ["123"], "mapUrl": "", "link": "", "menu": "طوارئ طبية وحوادث"}, {"id": 5, "type": "service", "category": "أرقام طوارئ ونجدة", "name": "المطافئ / الحماية المدنية", "phone": "180", "phones": ["180"], "mapUrl": "", "link": "", "menu": "بلاغات الحرائق والإنقاذ"}, {"id": 6, "type": "service", "category": "أرقام طوارئ ونجدة", "name": "طوارئ الكهرباء", "phone": "121", "phones": ["121"], "mapUrl": "", "link": "", "menu": "أعطال الكهرباء"}, {"id": 7, "type": "service", "category": "أرقام طوارئ ونجدة", "name": "طوارئ الغاز", "phone": "129", "phones": ["129"], "mapUrl": "", "link": "", "menu": "بلاغات الغاز الطبيعي"}, {"id": 8, "type": "group", "category": "توصيل ودليفري", "name": "جروب دليفري وطياري مدينة الفردوس", "phone": "", "phones": [], "mapUrl": "", "link": "https://chat.whatsapp.com/", "menu": "تنسيق طلبات السوبر ماركت والصيدليات والمطاعم"}, {"id": 100, "type": "service", "category": "عيادات", "name": "عياده smile care", "phone": "01098472502", "phones": ["01098472502", "01117568302", "01092109599", "01144339844", "01200291752", "01114537322", "01221272982", "01064515416", "01092986976", "01117435355", "01007085415", "01103029472", "01033803468", "01008908244", "01212186496", "01007682396", "01010537257"], "mapUrl": "", "link": "", "menu": "د/رياض مصطفي • د/مازم وائل • \"220 جيش ش رئيسي\" • 01098472502 • 01117568302 • د/اسنان ساره طارق:\"جيش\" • 01092109599 • د/تغذيه مني: • 01144339844 • د/تغذيه عبير محمود : • 01200291752 • د/انف واذن هشام المعيقلي: • 01114537322 • د/اطفال باسم فايق: • 01221272982 • د/بيطري: • 01064515416 • د/بيطريه داليا مصطفي: • 01092986976 • د/روان عماد • مركز كير علاج طبيعي وتغذيه علاجيه علاج سمنه ونحافه • \"امام اسواق العثيم عماره12 أ دور الاول\"01117435355 • د/علاج طبيعي: • 01007085415 • د/علاج طبيعي تخصص جلطات:01103029472 • د/دكتور تخسيس: • 01033803468 • د/استشاري جراحه عظام • احمد الحسين توفيق: • 01008908244 • د/عظام اسامه عيد الطحاوي: • 01212186496 • 01007682396 • د/جلديه رحاب رمضان: • \"الاستثماري\" • 01010537257\nأرقام إضافية: 01117568302 / 01092109599 / 01144339844 / 01200291752 / 01114537322 / 01221272982 / 01064515416 / 01092986976 / 01117435355 / 01007085415 / 01103029472 / 01033803468 / 01008908244 / 01212186496 / 01007682396 / 01010537257"}, {"id": 101, "type": "service", "category": "عيادات", "name": "Suave clinic\"جلديه\"", "phone": "01013806879", "phones": ["01013806879", "01050048606"], "mapUrl": "", "link": "", "menu": "01013806879 • 01050048606\nأرقام إضافية: 01050048606"}, {"id": 102, "type": "service", "category": "عيادات", "name": "مركز كلينكا الفردوس", "phone": "01050117224", "phones": ["01050117224"], "mapUrl": "", "link": "", "menu": "01050117224"}, {"id": 103, "type": "service", "category": "عيادات", "name": "مركز زهره كلينك جلديه", "phone": "01128511293", "phones": ["01128511293", "01101453150", "01009166878", "01025363083", "01005252314", "01095292935", "01006588874"], "mapUrl": "", "link": "", "menu": "\"316 جيش\" • 01128511293 • 01101453150 • 01009166878 • د/استشاري نسا وتوليد مروه: • 01025363083 • د/استشاري نسا وتوليد ومناظير جيهان : • \"عيادات الفاروق\" • 01005252314 • د/نهي حجازي نسا وتوليد: • 01095292935 • د/وليد صلاح اشاعه: • \"امام فرغلي\" • 01006588874\nأرقام إضافية: 01101453150 / 01009166878 / 01025363083 / 01005252314 / 01095292935 / 01006588874"}, {"id": 104, "type": "service", "category": "عيادات", "name": "عيادات الفاروق", "phone": "01114279844", "phones": ["01114279844", "01554155521", "01016066327", "01097064926"], "mapUrl": "", "link": "", "menu": "01114279844 • د/جهاز هضمي ومناظير منال: • 01554155521 • د/تخصص سكر القصر العيني • محمد اسماعيل: • 01016066327 • د/باطنه محمد فوده: • \"عيادات الفاروق عمر نادي 1\" • 01114279844 • 01097064926\nأرقام إضافية: 01554155521 / 01016066327 / 01097064926"}, {"id": 105, "type": "service", "category": "عيادات", "name": "عياده جنه الفردوس", "phone": "01145367322", "phones": ["01145367322"], "mapUrl": "", "link": "", "menu": "01145367322 • د/اسنان محمد الخواص: • \"خلف اسواق العثيم\" • 01145367322"}, {"id": 106, "type": "service", "category": "عيادات", "name": "مركز الاندلس للعلاج الطبيعي\"238 جيش\"", "phone": "01001447971", "phones": ["01001447971", "01122510405"], "mapUrl": "", "link": "", "menu": "01001447971 • 01122510405\nأرقام إضافية: 01122510405"}, {"id": 107, "type": "service", "category": "عيادات", "name": "مركز موف للعلاج الطبيعي والتأهيل وتخسيس", "phone": "01017866866", "phones": ["01017866866"], "mapUrl": "", "link": "", "menu": "01017866866"}, {"id": 108, "type": "service", "category": "عيادات", "name": "مركز الفردوس للعلاج الطبيعي", "phone": "01017476390", "phones": ["01017476390"], "mapUrl": "", "link": "", "menu": "\"104 ب جيش دور الأرض شقه1\" • 01017476390"}, {"id": 109, "type": "service", "category": "عيادات", "name": "مركز الحياه للعلاج الطبيعي", "phone": "01122401227", "phones": ["01122401227", "01003773032"], "mapUrl": "", "link": "", "menu": "01122401227 • د/عايده علاج طبيعي: • 01003773032 • د/هيام خيري اطفال: • \"سنتر الاول امام فرغلي\" • 01003773032 • د/احمد حسن اسنان\nأرقام إضافية: 01003773032"}, {"id": 110, "type": "service", "category": "135 أ جيش", "name": "01112940691", "phone": "01112940691", "phones": ["01112940691", "01064628334", "01111621225"], "mapUrl": "", "link": "", "menu": "د/جيهان تغذيه علاجيه • \"زهره كلينك\" • 01064628334 • د/محمد عبد القوي انف واذن • 01111621225\nأرقام إضافية: 01064628334 / 01111621225"}, {"id": 111, "type": "service", "category": "135 أ جيش", "name": "مركز الرحمه الطبي", "phone": "01002255504", "phones": ["01002255504", "01010566859", "01006959304", "01050117224", "01145007231", "01552048727"], "mapUrl": "", "link": "", "menu": "01002255504 • د/ مي اخصائي تغذيه علاجيه وسمنه ونحافه • 01010566859 • د/فتوح باطنه\"سنتر الاول\" • 01006959304 • د/احمد زكريا استشاري باطنه وجهاز هضمي\"عياده كلينكا\" • 01050117224 • د/حسام اسنان:\"أمام العثيم\" • 01145007231 • د/عبد العزيز ابو العلا مخ واعصاب وعمود فقري: • \"سنتر تاني عند مدرسه مصطفي الخطيب\" • 01552048727\nأرقام إضافية: 01010566859 / 01006959304 / 01050117224 / 01145007231 / 01552048727"}, {"id": 112, "type": "service", "category": "تمريض", "name": "ممرضه سلوي", "phone": "01027512553", "phones": ["01027512553"], "mapUrl": "", "link": "", "menu": "01027512553"}, {"id": 113, "type": "service", "category": "تمريض", "name": "ممرضه رشا", "phone": "01113574928", "phones": ["01113574928"], "mapUrl": "", "link": "", "menu": "\"متاح خدمه حقن في منزل\" • 01113574928"}, {"id": 114, "type": "service", "category": "تمريض", "name": "ممرضه اشراف مسعود", "phone": "01156001171", "phones": ["01156001171"], "mapUrl": "", "link": "", "menu": "01156001171"}, {"id": 115, "type": "service", "category": "تمريض", "name": "ممرضه نرمين", "phone": "01004943364", "phones": ["01004943364"], "mapUrl": "", "link": "", "menu": "01004943364"}, {"id": 116, "type": "service", "category": "تمريض", "name": "جليسه مسنين", "phone": "01505256860", "phones": ["01505256860"], "mapUrl": "", "link": "", "menu": "الشغل بالاقامه 5 ايام في الاسبوع.القبض اسبوعي • 01505256860"}, {"id": 117, "type": "service", "category": "صيدليات", "name": "صيدليه العزبي", "phone": "01119699096", "phones": ["01119699096"], "mapUrl": "", "link": "", "menu": "\"مول 2go\" • 01119699096"}, {"id": 118, "type": "service", "category": "صيدليات", "name": "صيدليه ناسا", "phone": "01559990555", "phones": ["01559990555"], "mapUrl": "", "link": "", "menu": "\"ش مسجد الهدي الاستثماري\" • 01559990555"}, {"id": 119, "type": "service", "category": "صيدليات", "name": "صيدليه ادم وحمزه", "phone": "01124400787", "phones": ["01124400787"], "mapUrl": "", "link": "", "menu": "01124400787"}, {"id": 120, "type": "service", "category": "صيدليات", "name": "صيدليه شاهين", "phone": "01000379192", "phones": ["01000379192"], "mapUrl": "", "link": "", "menu": "01000379192"}, {"id": 121, "type": "service", "category": "صيدليات", "name": "صيدليه نحاس", "phone": "01004501616", "phones": ["01004501616"], "mapUrl": "", "link": "", "menu": "01004501616"}, {"id": 122, "type": "service", "category": "صيدليات", "name": "صيدليه الهيثم", "phone": "01153394908", "phones": ["01153394908", "01128555804"], "mapUrl": "", "link": "", "menu": "01153394908فرع الاول • 01128555804فرع تاني\nأرقام إضافية: 01128555804"}, {"id": 123, "type": "service", "category": "صيدليات", "name": "صيدليه شمس", "phone": "01111350388", "phones": ["01111350388"], "mapUrl": "", "link": "", "menu": "01111350388"}, {"id": 124, "type": "service", "category": "صيدليات", "name": "صيدليه د/رقيه", "phone": "01002117888", "phones": ["01002117888"], "mapUrl": "", "link": "", "menu": "01002117888"}, {"id": 125, "type": "service", "category": "صيدليات", "name": "صيدليه د/سيهام زياده", "phone": "01009032448", "phones": ["01009032448"], "mapUrl": "", "link": "", "menu": "01009032448"}, {"id": 126, "type": "service", "category": "صيدليات", "name": "صيدليه د/دينا", "phone": "01017563620", "phones": ["01017563620"], "mapUrl": "", "link": "", "menu": "01017563620"}, {"id": 127, "type": "service", "category": "صيدليات", "name": "صيدليه عرابي", "phone": "01005787898", "phones": ["01005787898"], "mapUrl": "", "link": "", "menu": "01005787898"}, {"id": 128, "type": "service", "category": "صيدليات", "name": "صيدليه دكتور m", "phone": "01023300780", "phones": ["01023300780"], "mapUrl": "", "link": "", "menu": "\"جنب البان حماده في الاستثماري\": • 01023300780"}, {"id": 129, "type": "service", "category": "صيدليات", "name": "صيدليه عاطف", "phone": "01096403731", "phones": ["01096403731", "01022550913", "01140341403", "01204585177"], "mapUrl": "", "link": "", "menu": "01096403731 • 01022550913 • 01140341403 • 01204585177\nأرقام إضافية: 01022550913 / 01140341403 / 01204585177"}, {"id": 130, "type": "service", "category": "صيدليات", "name": "صيدليه احمد سعيد", "phone": "01117720524", "phones": ["01117720524", "01021080342"], "mapUrl": "", "link": "", "menu": "\"208 جيش\": • 01117720524 • 01021080342\nأرقام إضافية: 01021080342"}, {"id": 131, "type": "service", "category": "صيدليات", "name": "صيدليه د/محمد شمس", "phone": "", "phones": [], "mapUrl": "", "link": "", "menu": ""}, {"id": 132, "type": "service", "category": "ش انس ابن مالك", "name": "01111350388", "phone": "01111350388", "phones": ["01111350388", "01011188283"], "mapUrl": "", "link": "", "menu": "01011188283\nأرقام إضافية: 01011188283"}, {"id": 133, "type": "service", "category": "معامل تحاليل", "name": "معمل ألفا الفردوس", "phone": "01101216191", "phones": ["01101216191", "01101216171"], "mapUrl": "", "link": "", "menu": "Alfa Labs:01101216191 • Alfa scan:01101216171\nأرقام إضافية: 01101216171"}, {"id": 134, "type": "service", "category": "معامل تحاليل", "name": "معمل المختبر الفردوس", "phone": "01028777292", "phones": ["01028777292"], "mapUrl": "", "link": "", "menu": "01028777292"}, {"id": 135, "type": "service", "category": "معامل تحاليل", "name": "معمل البرج", "phone": "01158260008", "phones": ["01158260008"], "mapUrl": "", "link": "", "menu": "01158260008"}, {"id": 136, "type": "service", "category": "أسماك", "name": "منفذ اسماك لوجيستك", "phone": "01102979413", "phones": ["01102979413", "01008083639"], "mapUrl": "", "link": "", "menu": "01102979413 • 01008083639\nأرقام إضافية: 01008083639"}, {"id": 137, "type": "service", "category": "أسماك", "name": "اسماك الحوت", "phone": "01092652925", "phones": ["01092652925", "01204458917"], "mapUrl": "", "link": "", "menu": "\"سمك بحر احمر: • سويس.الخليج.البردويل\" • توصيل اي مكان.عربيه بتيجي من سويس كل جمعه 8 صبح في الاستثماري\" • 01092652925 • 01204458917\nأرقام إضافية: 01204458917"}, {"id": 138, "type": "service", "category": "رنجة وفسيخ", "name": "فسيخ زبده", "phone": "01025235572", "phones": ["01025235572"], "mapUrl": "", "link": "", "menu": "01025235572"}, {"id": 139, "type": "service", "category": "رنجة وفسيخ", "name": "فسخاني شاهين", "phone": "01555198210", "phones": ["01555198210"], "mapUrl": "", "link": "", "menu": "\"14 ح الاستثماري طريق بوابه زويل الخلفيه\" • 01555198210"}, {"id": 140, "type": "service", "category": "رنجة وفسيخ", "name": "فسخاني وش السعد\"شرطه\"", "phone": "01126210420", "phones": ["01126210420"], "mapUrl": "", "link": "", "menu": "01126210420"}, {"id": 141, "type": "service", "category": "رنجة وفسيخ", "name": "رنجه الشريف", "phone": "01027493882", "phones": ["01027493882"], "mapUrl": "", "link": "", "menu": "01027493882"}, {"id": 142, "type": "service", "category": "فراخ وطيور", "name": "علي", "phone": "01017353083", "phones": ["01017353083"], "mapUrl": "", "link": "", "menu": "01017353083"}, {"id": 143, "type": "service", "category": "فراخ وطيور", "name": "طيور الريف", "phone": "01034089405", "phones": ["01034089405"], "mapUrl": "", "link": "", "menu": "01034089405"}, {"id": 144, "type": "service", "category": "فراخ وطيور", "name": "طيور الحمد", "phone": "01017142106", "phones": ["01017142106"], "mapUrl": "", "link": "", "menu": "01017142106"}, {"id": 145, "type": "service", "category": "فراخ وطيور", "name": "فرارجي الاولاد\"سنتر400\"", "phone": "01117160289", "phones": ["01117160289"], "mapUrl": "", "link": "", "menu": "01117160289"}, {"id": 146, "type": "service", "category": "فراخ وطيور", "name": "فراخ الحرمين\"سنتر 500\"", "phone": "01203112535", "phones": ["01203112535", "01060890254", "01116566089"], "mapUrl": "", "link": "", "menu": "01203112535 • 01060890254 • 01116566089\nأرقام إضافية: 01060890254 / 01116566089"}, {"id": 147, "type": "service", "category": "فراخ وطيور", "name": "فراخ الثلاث اميرات", "phone": "01091912550", "phones": ["01091912550"], "mapUrl": "", "link": "", "menu": "01091912550"}, {"id": 148, "type": "service", "category": "فراخ وطيور", "name": "طيور ابو عبده وذياد", "phone": "01151406463", "phones": ["01151406463"], "mapUrl": "", "link": "", "menu": "01151406463"}, {"id": 149, "type": "service", "category": "فراخ وطيور", "name": "فراخ اولاد رجب", "phone": "01017013748", "phones": ["01017013748"], "mapUrl": "", "link": "", "menu": "\"جنب اسواق عادل\" • 01017013748"}, {"id": 150, "type": "service", "category": "فراخ وطيور", "name": "فراخ الامانه", "phone": "01154146533", "phones": ["01154146533", "01007455726", "01211229610"], "mapUrl": "", "link": "", "menu": "01154146533 • 01007455726 • 01211229610\nأرقام إضافية: 01007455726 / 01211229610"}, {"id": 151, "type": "service", "category": "فراخ وطيور", "name": "فراخ الفيومي\"سنتر تاني الاستثماري جنب المحبه\"", "phone": "01090284175", "phones": ["01090284175"], "mapUrl": "", "link": "", "menu": "01090284175"}, {"id": 152, "type": "service", "category": "فراخ وطيور", "name": "طيور العمده", "phone": "01143050809", "phones": ["01143050809", "01021270582", "01018311303", "01019362082", "01092686015"], "mapUrl": "", "link": "", "menu": "واتس اب: • 01143050809 • محفظه+انستا باي: • 01021270582 • تواصل: • 01018311303 • 01019362082 • 01092686015\nأرقام إضافية: 01021270582 / 01018311303 / 01019362082 / 01092686015"}, {"id": 153, "type": "service", "category": "فراخ وطيور", "name": "فراخ السلام", "phone": "01019135825", "phones": ["01019135825"], "mapUrl": "", "link": "", "menu": "01019135825"}, {"id": 154, "type": "service", "category": "فراخ وطيور", "name": "طيور فتحه خير \"سنتر 600\"", "phone": "01069202473", "phones": ["01069202473"], "mapUrl": "", "link": "", "menu": "01069202473"}, {"id": 155, "type": "service", "category": "فراخ وطيور", "name": "طيور بيدو", "phone": "01097795764", "phones": ["01097795764"], "mapUrl": "", "link": "", "menu": "01097795764"}, {"id": 156, "type": "service", "category": "جزارة", "name": "لحوم المدينه", "phone": "01107445634", "phones": ["01107445634", "01200162931"], "mapUrl": "", "link": "", "menu": "01107445634 • 01200162931\nأرقام إضافية: 01200162931"}, {"id": 157, "type": "service", "category": "جزارة", "name": "جزاره ساعه", "phone": "01010555182", "phones": ["01010555182"], "mapUrl": "", "link": "", "menu": "\"تبع ابو الغيط\": • 01010555182"}, {"id": 158, "type": "service", "category": "جزارة", "name": "جزاره الفردوس", "phone": "01141967745", "phones": ["01141967745", "01061961109"], "mapUrl": "", "link": "", "menu": "\"جنب اسواق عادل\" • 01141967745 • 01061961109\nأرقام إضافية: 01061961109"}, {"id": 159, "type": "service", "category": "جزارة", "name": "لحوم البحيري", "phone": "01112377555", "phones": ["01112377555"], "mapUrl": "", "link": "", "menu": "01112377555"}, {"id": 160, "type": "service", "category": "جزارة", "name": "جزار اولاد شلبي", "phone": "01117554676", "phones": ["01117554676"], "mapUrl": "", "link": "", "menu": "01117554676"}, {"id": 161, "type": "service", "category": "جزارة", "name": "منفذ لوجيستك الجيش", "phone": "01140173640", "phones": ["01140173640"], "mapUrl": "", "link": "", "menu": "واتس اب:01140173640"}, {"id": 162, "type": "service", "category": "جزارة", "name": "جزار شلبي", "phone": "01117554676", "phones": ["01117554676"], "mapUrl": "", "link": "", "menu": "خالد:01117554676"}, {"id": 163, "type": "service", "category": "ألبان", "name": "البان حماده", "phone": "01033672724", "phones": ["01033672724", "01024276119", "01124744049"], "mapUrl": "", "link": "", "menu": "01033672724 • 01024276119 • 01124744049\nأرقام إضافية: 01024276119 / 01124744049"}, {"id": 164, "type": "service", "category": "ألبان", "name": "البان ساره البطه", "phone": "01121771191", "phones": ["01121771191"], "mapUrl": "", "link": "", "menu": "01121771191"}, {"id": 165, "type": "service", "category": "ألبان", "name": "البان مدينه منوره\"مول 2go\"", "phone": "01002311977", "phones": ["01002311977"], "mapUrl": "", "link": "", "menu": "01002311977"}, {"id": 166, "type": "service", "category": "محلات خضار", "name": "خضار الروضه", "phone": "01120228002", "phones": ["01120228002", "01159040145"], "mapUrl": "", "link": "", "menu": "\"116 ب جيش\" • 01120228002 • 01159040145\nأرقام إضافية: 01159040145"}, {"id": 167, "type": "service", "category": "محلات خضار", "name": "المصطفي", "phone": "01055781469", "phones": ["01055781469"], "mapUrl": "", "link": "", "menu": "01055781469"}, {"id": 168, "type": "service", "category": "محلات خضار", "name": "المرزعه\"سنتر 500\"", "phone": "01070372099", "phones": ["01070372099"], "mapUrl": "", "link": "", "menu": "01070372099"}, {"id": 169, "type": "service", "category": "محلات خضار", "name": "غنيم", "phone": "01114266630", "phones": ["01114266630", "01063804187"], "mapUrl": "", "link": "", "menu": "01114266630 • 01063804187\nأرقام إضافية: 01063804187"}, {"id": 170, "type": "service", "category": "محلات خضار", "name": "ابناء الشيخ", "phone": "01032627462", "phones": ["01032627462"], "mapUrl": "", "link": "", "menu": "01032627462"}, {"id": 171, "type": "service", "category": "محلات خضار", "name": "اولاد العم", "phone": "01027066429", "phones": ["01027066429"], "mapUrl": "", "link": "", "menu": "01027066429"}, {"id": 172, "type": "service", "category": "محلات خضار", "name": "خضار احمد الشيخ", "phone": "01208928199", "phones": ["01208928199"], "mapUrl": "", "link": "", "menu": "01208928199"}, {"id": 173, "type": "service", "category": "محلات خضار", "name": "خضار جنه رضوان", "phone": "01113947601", "phones": ["01113947601", "01001360547"], "mapUrl": "", "link": "", "menu": "01113947601 • 01001360547\nأرقام إضافية: 01001360547"}, {"id": 174, "type": "service", "category": "محلات خضار", "name": "خضروات هايبر فود", "phone": "01281510009", "phones": ["01281510009"], "mapUrl": "", "link": "", "menu": "\"خضروات ومجمدات\" • \"سنتر تاني استثماري بعد ايشارب واسكارف\" • 01281510009"}, {"id": 175, "type": "service", "category": "محلات خضار", "name": "خضروات سيتي\"سنتر 600\"", "phone": "01080572041", "phones": ["01080572041"], "mapUrl": "", "link": "", "menu": "01080572041"}, {"id": 176, "type": "service", "category": "محلات خضار", "name": "خضار اسواق العمده", "phone": "01144135998", "phones": ["01144135998", "01068465827"], "mapUrl": "", "link": "", "menu": "\"ش صفا ومروه بجوار اسواق الضحي الاستثماري\" • 01144135998 • 01068465827\nأرقام إضافية: 01068465827"}, {"id": 177, "type": "service", "category": "محلات خضار", "name": "خضار اسواق مكه", "phone": "01035216061", "phones": ["01035216061", "01109073143", "01035212053"], "mapUrl": "", "link": "", "menu": "\"605 الجيش جنب نادي 2\" • 01035216061 • 01109073143 • 01035212053\nأرقام إضافية: 01109073143 / 01035212053"}, {"id": 178, "type": "service", "category": "محلات خضار", "name": "خضار الفردوس", "phone": "01141821243", "phones": ["01141821243", "01036693346", "01036693348"], "mapUrl": "", "link": "", "menu": "\"منفذ امان.امان مسجد الفردوس\" • 01141821243 • 01036693346 • 01036693348\nأرقام إضافية: 01036693346 / 01036693348"}, {"id": 179, "type": "service", "category": "محلات خضار", "name": "خضار أم مكه \"جيش\"", "phone": "01035212053", "phones": ["01035212053"], "mapUrl": "", "link": "", "menu": "01035212053"}, {"id": 180, "type": "service", "category": "محلات خضار", "name": "خضروات البستان", "phone": "01067507161", "phones": ["01067507161", "01126086237", "01023805626"], "mapUrl": "", "link": "", "menu": "01067507161 • 01126086237 • 01023805626\nأرقام إضافية: 01126086237 / 01023805626"}, {"id": 181, "type": "service", "category": "محلات خضار", "name": "خضار جنينه", "phone": "01121076904", "phones": ["01121076904", "01279502901", "01551776477"], "mapUrl": "", "link": "", "menu": "01121076904 • 01279502901 • 01551776477\nأرقام إضافية: 01279502901 / 01551776477"}, {"id": 182, "type": "service", "category": "بقالة وسوبر ماركت", "name": "اسواق الواحه", "phone": "01018848137", "phones": ["01018848137"], "mapUrl": "", "link": "", "menu": "01018848137"}, {"id": 183, "type": "service", "category": "بقالة وسوبر ماركت", "name": "سوبر ماركت جنه\"الجيش\"", "phone": "01004641723", "phones": ["01004641723"], "mapUrl": "", "link": "", "menu": "01004641723"}, {"id": 184, "type": "service", "category": "بقالة وسوبر ماركت", "name": "اسواق الشريف", "phone": "01015644216", "phones": ["01015644216", "01152548882"], "mapUrl": "", "link": "", "menu": "01015644216 • 01152548882\nأرقام إضافية: 01152548882"}, {"id": 185, "type": "service", "category": "بقالة وسوبر ماركت", "name": "اسواق العز", "phone": "01125209001", "phones": ["01125209001"], "mapUrl": "", "link": "", "menu": "01125209001"}, {"id": 186, "type": "service", "category": "بقالة وسوبر ماركت", "name": "اسواق الروضه", "phone": "01144561395", "phones": ["01144561395"], "mapUrl": "", "link": "", "menu": "01144561395"}, {"id": 187, "type": "service", "category": "بقالة وسوبر ماركت", "name": "اسواق ستي\"سنتر 600\"", "phone": "01093907936", "phones": ["01093907936", "01001755964"], "mapUrl": "", "link": "", "menu": "01093907936 • 01001755964\nأرقام إضافية: 01001755964"}, {"id": 188, "type": "service", "category": "بقالة وسوبر ماركت", "name": "دليفري اسواق العثيم \"الاستثماري\"", "phone": "01220005734", "phones": ["01220005734", "01098077768"], "mapUrl": "", "link": "", "menu": "01220005734 • 01098077768\nأرقام إضافية: 01098077768"}, {"id": 189, "type": "service", "category": "بقالة وسوبر ماركت", "name": "اسواق عادل", "phone": "01060085853", "phones": ["01060085853"], "mapUrl": "", "link": "", "menu": "01060085853"}, {"id": 190, "type": "service", "category": "بقالة وسوبر ماركت", "name": "اسواق الليثي", "phone": "01044379958", "phones": ["01044379958", "01044372258"], "mapUrl": "", "link": "", "menu": "للطلبات:01044379958 • فودافون كاش:01044372258\nأرقام إضافية: 01044372258"}, {"id": 191, "type": "service", "category": "بقالة وسوبر ماركت", "name": "سوبر ماركت والبان الرحمه", "phone": "01018540730", "phones": ["01018540730", "01126412309"], "mapUrl": "", "link": "", "menu": "\"83 شرطه\" • 01018540730 • 01126412309\nأرقام إضافية: 01126412309"}, {"id": 192, "type": "service", "category": "بقالة وسوبر ماركت", "name": "سوبر ماركت والبان قشطه وعسل", "phone": "01122856068", "phones": ["01122856068"], "mapUrl": "", "link": "", "menu": ""}, {"id": 193, "type": "service", "category": "بقالة وسوبر ماركت", "name": "سوبر ماركت الامل", "phone": "01025835752", "phones": ["01025835752", "01004997483"], "mapUrl": "", "link": "", "menu": "\"سنتر 300\" • 01025835752 • 01004997483\nأرقام إضافية: 01004997483"}, {"id": 194, "type": "service", "category": "بقالة وسوبر ماركت", "name": "ماركت المصطفي", "phone": "01096490525", "phones": ["01096490525"], "mapUrl": "", "link": "", "menu": "01096490525"}, {"id": 195, "type": "service", "category": "بقالة وسوبر ماركت", "name": "سعودي ماركت فرع دريم لاند", "phone": "01050493574", "phones": ["01050493574"], "mapUrl": "", "link": "", "menu": "01050493574"}, {"id": 196, "type": "service", "category": "عطارة", "name": "عطاره وبقاله المدينه", "phone": "01099053838", "phones": ["01099053838", "01107780417", "01033575756"], "mapUrl": "", "link": "", "menu": "\"جيش سنتر ج محل رقم 2 بجوار مسجد الاخلاص\" • 01099053838 • 01107780417 • واتس اب:01033575756\nأرقام إضافية: 01107780417 / 01033575756"}, {"id": 197, "type": "service", "category": "عطارة", "name": "عطاره الفتح", "phone": "01024747503", "phones": ["01024747503"], "mapUrl": "", "link": "", "menu": "01024747503"}, {"id": 198, "type": "service", "category": "عطارة", "name": "عطاره الطيب", "phone": "01007925721", "phones": ["01007925721", "01018019220"], "mapUrl": "", "link": "", "menu": "01007925721 • 01018019220\nأرقام إضافية: 01018019220"}, {"id": 199, "type": "service", "category": "عطارة", "name": "عطاره sweet land online", "phone": "01553585829", "phones": ["01553585829"], "mapUrl": "", "link": "", "menu": ":01553585829"}, {"id": 200, "type": "service", "category": "عطارة", "name": "عطار زين العطارين \"بالاستثماري\"", "phone": "01155345308", "phones": ["01155345308"], "mapUrl": "", "link": "", "menu": "01155345308"}, {"id": 201, "type": "service", "category": "عطارة", "name": "عطار رشه ملح", "phone": "01146429993", "phones": ["01146429993"], "mapUrl": "", "link": "", "menu": "01146429993"}, {"id": 202, "type": "service", "category": "عطارة", "name": "عطاره الوادي", "phone": "01044958260", "phones": ["01044958260"], "mapUrl": "", "link": "", "menu": "01044958260"}, {"id": 203, "type": "service", "category": "عطارة", "name": "عطاره الازهر", "phone": "01016964734", "phones": ["01016964734"], "mapUrl": "", "link": "", "menu": "01016964734"}, {"id": 204, "type": "service", "category": "مغسلة ملابس", "name": "مغسله روما", "phone": "01119416916", "phones": ["01119416916"], "mapUrl": "", "link": "", "menu": "01119416916"}, {"id": 205, "type": "service", "category": "مغسلة ملابس", "name": "مغسله لؤلؤه", "phone": "01007374774", "phones": ["01007374774"], "mapUrl": "", "link": "", "menu": "01007374774"}, {"id": 206, "type": "service", "category": "مغسلة ملابس", "name": "مغسله مصطفي", "phone": "01145510252", "phones": ["01145510252"], "mapUrl": "", "link": "", "menu": "01145510252"}, {"id": 207, "type": "service", "category": "مغسلة ملابس", "name": "مغسله الياسمين", "phone": "01154822102", "phones": ["01154822102"], "mapUrl": "", "link": "", "menu": "01154822102"}, {"id": 208, "type": "service", "category": "مغسلة ملابس", "name": "مغسله الاخلاص", "phone": "01092908296", "phones": ["01092908296"], "mapUrl": "", "link": "", "menu": "01092908296"}, {"id": 209, "type": "service", "category": "مغسلة ملابس", "name": "مغسله العجايبي\"320جيش\"", "phone": "01220822741", "phones": ["01220822741"], "mapUrl": "", "link": "", "menu": "01220822741"}, {"id": 210, "type": "service", "category": "مغسلة ملابس", "name": "مغسله مكه", "phone": "01022909263", "phones": ["01022909263"], "mapUrl": "", "link": "", "menu": "01022909263"}, {"id": 211, "type": "service", "category": "مغسلة ملابس", "name": "مغسله السلطان ياسين", "phone": "01100799859", "phones": ["01100799859"], "mapUrl": "", "link": "", "menu": "01100799859"}, {"id": 212, "type": "service", "category": "مغسلة ملابس", "name": "مغسله فور كلين جيش", "phone": "01229393154", "phones": ["01229393154"], "mapUrl": "", "link": "", "menu": "01229393154"}, {"id": 213, "type": "service", "category": "مغسلة ملابس", "name": "مغسله الزهور", "phone": "01022797214", "phones": ["01022797214"], "mapUrl": "", "link": "", "menu": "01022797214"}, {"id": 214, "type": "service", "category": "مغسلة ملابس", "name": "مغسله اكسبريس", "phone": "01149656952", "phones": ["01149656952"], "mapUrl": "", "link": "", "menu": "01149656952"}, {"id": 215, "type": "service", "category": "مكتبات", "name": "مكتبه 4m\"شرطه\"", "phone": "01004909568", "phones": ["01004909568"], "mapUrl": "", "link": "", "menu": ":01004909568"}, {"id": 216, "type": "service", "category": "مكتبات", "name": "مكتبه ورقه وقلم", "phone": "01000469170", "phones": ["01000469170"], "mapUrl": "", "link": "", "menu": "01000469170"}, {"id": 217, "type": "service", "category": "مكتبات", "name": "مكتبه اركان", "phone": "01022062556", "phones": ["01022062556"], "mapUrl": "", "link": "", "menu": "01022062556"}, {"id": 218, "type": "service", "category": "مكتبات", "name": "مكتبه يوسف", "phone": "01091000635", "phones": ["01091000635"], "mapUrl": "", "link": "", "menu": "01091000635"}, {"id": 219, "type": "service", "category": "مكتبات", "name": "مكتبه نور", "phone": "01013711015", "phones": ["01013711015"], "mapUrl": "", "link": "", "menu": "01013711015"}, {"id": 220, "type": "service", "category": "مكتبات", "name": "مكتبه حورس", "phone": "", "phones": [], "mapUrl": "", "link": "", "menu": ""}, {"id": 221, "type": "service", "category": "للطباعه وتغليف", "name": "01069616711", "phone": "01069616711", "phones": ["01069616711"], "mapUrl": "", "link": "", "menu": ""}, {"id": 222, "type": "service", "category": "للطباعه وتغليف", "name": "مكتبه smily sweet", "phone": "01120443431", "phones": ["01120443431"], "mapUrl": "", "link": "", "menu": "01120443431"}, {"id": 223, "type": "service", "category": "للطباعه وتغليف", "name": "مكتبه مواسم", "phone": "01011791236", "phones": ["01011791236"], "mapUrl": "", "link": "", "menu": "01011791236"}, {"id": 224, "type": "service", "category": "للطباعه وتغليف", "name": "مكتبه كارما", "phone": "01027074496", "phones": ["01027074496"], "mapUrl": "", "link": "", "menu": "01027074496"}, {"id": 225, "type": "service", "category": "للطباعه وتغليف", "name": "مكتبه فخريه", "phone": "01127263330", "phones": ["01127263330"], "mapUrl": "", "link": "", "menu": "01127263330"}, {"id": 226, "type": "service", "category": "للطباعه وتغليف", "name": "مكتبه كيان", "phone": "01063742874", "phones": ["01063742874"], "mapUrl": "", "link": "", "menu": "01063742874"}, {"id": 227, "type": "service", "category": "للطباعه وتغليف", "name": "مكتبه الفتح", "phone": "01111618171", "phones": ["01111618171"], "mapUrl": "", "link": "", "menu": "01111618171"}, {"id": 228, "type": "service", "category": "للطباعه وتغليف", "name": "مكتبه تلوين", "phone": "01070810090", "phones": ["01070810090"], "mapUrl": "", "link": "", "menu": "01070810090"}, {"id": 229, "type": "service", "category": "للطباعه وتغليف", "name": "مكتبه زووم", "phone": "01070154444", "phones": ["01070154444"], "mapUrl": "", "link": "", "menu": "01070154444"}, {"id": 230, "type": "service", "category": "للطباعه وتغليف", "name": "مكتبه ابو الخليل", "phone": "01149424065", "phones": ["01149424065", "01096977276"], "mapUrl": "", "link": "", "menu": "01149424065 • 01096977276\nأرقام إضافية: 01096977276"}, {"id": 231, "type": "service", "category": "توصيل ودليفري", "name": "احمد", "phone": "01093204718", "phones": ["01093204718", "01141284065", "01552131586", "01122144238", "01155871681", "01030037606", "01146583946", "01228723102", "01120303952"], "mapUrl": "", "link": "", "menu": "اسامه:01141284065 • دليفري:01552131586 • دليفري:01122144238 • احمد:01155871681 • اسلام:01030037606 • شناوي:01146583946 • محمود:01228723102 • مصطفي:01120303952\nأرقام إضافية: 01141284065 / 01552131586 / 01122144238 / 01155871681 / 01030037606 / 01146583946 / 01228723102 / 01120303952"}, {"id": 232, "type": "service", "category": "توصيل ودليفري", "name": "عبد الرحيم", "phone": "01100575859", "phones": ["01100575859"], "mapUrl": "", "link": "", "menu": ""}, {"id": 233, "type": "service", "category": "توصيل ودليفري", "name": "حماده", "phone": "01096349608", "phones": ["01096349608"], "mapUrl": "", "link": "", "menu": ""}, {"id": 234, "type": "service", "category": "توصيل ودليفري", "name": "محمود حسن", "phone": "01113738294", "phones": ["01113738294"], "mapUrl": "", "link": "", "menu": ""}, {"id": 235, "type": "service", "category": "توصيل ودليفري", "name": "حماده", "phone": "01113738294", "phones": ["01113738294"], "mapUrl": "", "link": "", "menu": ""}, {"id": 236, "type": "service", "category": "توصيل ودليفري", "name": "خالد", "phone": "01121172170", "phones": ["01121172170"], "mapUrl": "", "link": "", "menu": ""}, {"id": 237, "type": "service", "category": "توصيل ودليفري", "name": "ابو حاتم", "phone": "01204007678", "phones": ["01204007678"], "mapUrl": "", "link": "", "menu": ""}, {"id": 238, "type": "service", "category": "توصيل ودليفري", "name": "عز", "phone": "01551229942", "phones": ["01551229942"], "mapUrl": "", "link": "", "menu": ""}, {"id": 239, "type": "service", "category": "توصيل ودليفري", "name": "سعيد شعبان", "phone": "01150616486", "phones": ["01150616486"], "mapUrl": "", "link": "", "menu": "01150616486"}, {"id": 240, "type": "service", "category": "توصيل ودليفري", "name": "ايمن", "phone": "01115804584", "phones": ["01115804584"], "mapUrl": "", "link": "", "menu": ""}, {"id": 241, "type": "service", "category": "توصيل ودليفري", "name": "احمد شعبان", "phone": "01023947485", "phones": ["01023947485"], "mapUrl": "", "link": "", "menu": ""}, {"id": 242, "type": "service", "category": "فنيين المدينة", "name": "عجلاتي", "phone": "01021343204", "phones": ["01021343204"], "mapUrl": "", "link": "", "menu": "01021343204"}, {"id": 243, "type": "service", "category": "فنيين المدينة", "name": "محمد الحداد", "phone": "01120409006", "phones": ["01120409006"], "mapUrl": "", "link": "", "menu": "01120409006"}, {"id": 244, "type": "service", "category": "فنيين المدينة", "name": "امجد ستاير", "phone": "01151473834", "phones": ["01151473834"], "mapUrl": "", "link": "", "menu": "01151473834"}, {"id": 245, "type": "service", "category": "فنيين المدينة", "name": "عيد روبابيكيا", "phone": "01005066304", "phones": ["01005066304"], "mapUrl": "", "link": "", "menu": "01005066304"}, {"id": 246, "type": "service", "category": "فنيين المدينة", "name": "مروان الومينتال", "phone": "01021737671", "phones": ["01021737671"], "mapUrl": "", "link": "", "menu": "01021737671"}, {"id": 247, "type": "service", "category": "فنيين المدينة", "name": "محمد منجد قطن", "phone": "01122969804", "phones": ["01122969804"], "mapUrl": "", "link": "", "menu": "01122969804"}, {"id": 248, "type": "service", "category": "فنيين المدينة", "name": "مرسي صنايعي زجاج", "phone": "01008397810", "phones": ["01008397810", "01120034009"], "mapUrl": "", "link": "", "menu": "01008397810 • محي صنايعي زجاج: • 01120034009\nأرقام إضافية: 01120034009"}, {"id": 249, "type": "service", "category": "كهربائي", "name": "رجب محل تيمور قبل اسواق عادل كهربائي", "phone": "01226074970", "phones": ["01226074970", "01158985629"], "mapUrl": "", "link": "", "menu": "01226074970 • 01158985629\nأرقام إضافية: 01158985629"}, {"id": 250, "type": "service", "category": "كهربائي", "name": "جمال كهربائي", "phone": "01003954752", "phones": ["01003954752"], "mapUrl": "", "link": "", "menu": "01003954752"}, {"id": 251, "type": "service", "category": "كهربائي", "name": "اسلام كهربائي", "phone": "01099083696", "phones": ["01099083696"], "mapUrl": "", "link": "", "menu": "01099083696"}, {"id": 252, "type": "service", "category": "كهربائي", "name": "عم احمد كهربائي", "phone": "01157001183", "phones": ["01157001183"], "mapUrl": "", "link": "", "menu": "01157001183"}, {"id": 253, "type": "service", "category": "كهربائي", "name": "تامر ابو ياسين كهربائي", "phone": "01551312111", "phones": ["01551312111", "01028885652"], "mapUrl": "", "link": "", "menu": "01551312111 • 01028885652\nأرقام إضافية: 01028885652"}, {"id": 254, "type": "service", "category": "كهربائي", "name": "كهربائي احمد بونطي", "phone": "01044887428", "phones": ["01044887428", "01157001183"], "mapUrl": "", "link": "", "menu": "01044887428 • 01157001183\nأرقام إضافية: 01157001183"}, {"id": 255, "type": "service", "category": "كهربائي", "name": "كهربائي محمد يوسف", "phone": "01122004805", "phones": ["01122004805"], "mapUrl": "", "link": "", "menu": "01122004805"}, {"id": 256, "type": "service", "category": "كهربائي", "name": "محمود كهربائي", "phone": "01129437630", "phones": ["01129437630"], "mapUrl": "", "link": "", "menu": "01129437630"}, {"id": 257, "type": "service", "category": "صيانة أجهزة", "name": "مركز المهندس لصيانه جميع الاجهزه الكهربائيه", "phone": "01551556654", "phones": ["01551556654"], "mapUrl": "", "link": "", "menu": "\"421 جيش بجوار نادي 1\" • 01551556654"}, {"id": 258, "type": "service", "category": "صيانة أجهزة", "name": "مهندس مصطفي غسالات", "phone": "01227225155", "phones": ["01227225155"], "mapUrl": "", "link": "", "menu": "01227225155"}, {"id": 259, "type": "service", "category": "صيانة أجهزة", "name": "محمد", "phone": "01110018254", "phones": ["01110018254"], "mapUrl": "", "link": "", "menu": "\"قسم كهربا منزل والاجهزه كهربائيه\""}, {"id": 260, "type": "service", "category": "صيانة أجهزة", "name": "مهندس محمد كمال\"شرطه\" \"اجهزه كهربائيه\"", "phone": "01090949708", "phones": ["01090949708", "01060650885"], "mapUrl": "", "link": "", "menu": "01090949708 • 01060650885\nأرقام إضافية: 01060650885"}, {"id": 261, "type": "service", "category": "صيانة أجهزة", "name": "ابو حسام شاشات", "phone": "01552352427", "phones": ["01552352427"], "mapUrl": "", "link": "", "menu": "01552352427"}, {"id": 262, "type": "service", "category": "صيانة أجهزة", "name": "مهندس اجهزه كهربائيه خالد", "phone": "01020774016", "phones": ["01020774016"], "mapUrl": "", "link": "", "menu": "01020774016 • 01020774016"}, {"id": 263, "type": "service", "category": "صيانة أجهزة", "name": "مركز مهندس خالد اجهزه كهربائيه", "phone": "01551556654", "phones": ["01551556654"], "mapUrl": "", "link": "", "menu": "01551556654"}, {"id": 264, "type": "service", "category": "صيانة أجهزة", "name": "تصليح هاند بلندر وكبه مركز صيانه الاجهزه الكهربائيه و الالكترونيه", "phone": "01500090342", "phones": ["01500090342"], "mapUrl": "", "link": "", "menu": "\"فاتوره وضمان 6 شهور \" • 01500090342"}, {"id": 265, "type": "service", "category": "صيانة أجهزة", "name": "مهندس محمد اجهزه كهربائيه", "phone": "01011696643", "phones": ["01011696643"], "mapUrl": "", "link": "", "menu": "01011696643"}, {"id": 266, "type": "service", "category": "صيانة أجهزة", "name": "علي تصليح بوتاجاز", "phone": "01115167171", "phones": ["01115167171"], "mapUrl": "", "link": "", "menu": "01115167171"}, {"id": 267, "type": "service", "category": "صيانة أجهزة", "name": "ابو راشد بوتجازات", "phone": "01005165516", "phones": ["01005165516", "01155226530", "01021793190"], "mapUrl": "", "link": "", "menu": "01005165516 • 01155226530 • 01021793190\nأرقام إضافية: 01155226530 / 01021793190"}, {"id": 268, "type": "service", "category": "صيانة أجهزة", "name": "عماد تلاجات", "phone": "01005165516", "phones": ["01005165516"], "mapUrl": "", "link": "", "menu": "01005165516"}, {"id": 269, "type": "service", "category": "صيانة أجهزة", "name": "باسم ابو يوسف تلاجات", "phone": "01141016412", "phones": ["01141016412"], "mapUrl": "", "link": "", "menu": "01141016412"}, {"id": 270, "type": "service", "category": "صيانة أجهزة", "name": "مهندس محمد تلاجات", "phone": "01011696643", "phones": ["01011696643"], "mapUrl": "", "link": "", "menu": "01011696643"}, {"id": 271, "type": "service", "category": "صيانة أجهزة", "name": "المهندس محمد تلاجات", "phone": "01157662914", "phones": ["01157662914"], "mapUrl": "", "link": "", "menu": "01157662914"}, {"id": 272, "type": "service", "category": "صيانة أجهزة", "name": "محمد تلاجات", "phone": "01097780942", "phones": ["01097780942"], "mapUrl": "", "link": "", "menu": "01097780942"}, {"id": 273, "type": "service", "category": "صيانة أجهزة", "name": "محمد صيانه تلاجات", "phone": "01097780942", "phones": ["01097780942"], "mapUrl": "", "link": "", "menu": "01097780942"}, {"id": 274, "type": "service", "category": "تكييفات", "name": "كريم تكيفات", "phone": "01002273387", "phones": ["01002273387"], "mapUrl": "", "link": "", "menu": "01002273387"}, {"id": 275, "type": "service", "category": "تكييفات", "name": "المهندس احمد تكيفات", "phone": "01004279794", "phones": ["01004279794"], "mapUrl": "", "link": "", "menu": "01004279794"}, {"id": 276, "type": "service", "category": "تكييفات", "name": "شادي تكيفات", "phone": "01223383422", "phones": ["01223383422"], "mapUrl": "", "link": "", "menu": "01223383422"}, {"id": 277, "type": "service", "category": "تكييفات", "name": "ابراهيم تكيفات", "phone": "01062738657", "phones": ["01062738657"], "mapUrl": "", "link": "", "menu": "01062738657"}, {"id": 278, "type": "service", "category": "ترزي وخياطة", "name": "ترزي محمد", "phone": "01256319326", "phones": ["01256319326", "01111060756"], "mapUrl": "", "link": "", "menu": "\"عند اسواق عادل\" • 01256319326 • 01111060756\nأرقام إضافية: 01111060756"}, {"id": 279, "type": "service", "category": "ترزي وخياطة", "name": "ترزي البتول\"اداره اندرو\"", "phone": "01229710813", "phones": ["01229710813", "01102118810"], "mapUrl": "", "link": "", "menu": "\"342 جيش\" • 01229710813 • 01102118810\nأرقام إضافية: 01102118810"}, {"id": 280, "type": "service", "category": "ترزي وخياطة", "name": "ام رانيا الخياطه", "phone": "01145091932", "phones": ["01145091932"], "mapUrl": "", "link": "", "menu": "01145091932"}, {"id": 281, "type": "service", "category": "ترزي وخياطة", "name": "ترزي فاطمه المهدي", "phone": "01005603077", "phones": ["01005603077"], "mapUrl": "", "link": "", "menu": "\"124 أ جيش دور الارضي شقه 2\" • 01005603077"}, {"id": 282, "type": "service", "category": "نجار", "name": "ابو احمد النجار", "phone": "01200100536", "phones": ["01200100536"], "mapUrl": "", "link": "", "menu": "01200100536"}, {"id": 283, "type": "service", "category": "نجار", "name": "نجار", "phone": "01147458950", "phones": ["01147458950", "01222559895", "01091620450"], "mapUrl": "", "link": "", "menu": "01147458950 • 01222559895 • 01091620450\nأرقام إضافية: 01222559895 / 01091620450"}, {"id": 284, "type": "service", "category": "نجار", "name": "نجار", "phone": "01007373149", "phones": ["01007373149"], "mapUrl": "", "link": "", "menu": "01007373149"}, {"id": 285, "type": "service", "category": "نجار", "name": "احمد عبود نجار", "phone": "01146967380", "phones": ["01146967380"], "mapUrl": "", "link": "", "menu": "01146967380"}, {"id": 286, "type": "service", "category": "نجار", "name": "اسلام نجار", "phone": "01060368306", "phones": ["01060368306"], "mapUrl": "", "link": "", "menu": "01060368306"}, {"id": 287, "type": "service", "category": "نجار", "name": "ابو اسماعيل نجار", "phone": "01143380031", "phones": ["01143380031"], "mapUrl": "", "link": "", "menu": "01143380031"}, {"id": 288, "type": "service", "category": "نجار", "name": "ايمن نجار", "phone": "01151118583", "phones": ["01151118583"], "mapUrl": "", "link": "", "menu": "01151118583"}, {"id": 289, "type": "service", "category": "نجار", "name": "نجار موبيليا ولغير المقتدرين بدون مقابل عدم الاتصال في وقت صلاه", "phone": "01147458950", "phones": ["01147458950", "01222559895", "01091620450"], "mapUrl": "", "link": "", "menu": "01147458950 • 01222559895 • 01091620450\nأرقام إضافية: 01222559895 / 01091620450"}, {"id": 290, "type": "service", "category": "مراكز صيانة سيارات", "name": "كرم كهربائي سيارات", "phone": "01009900866", "phones": ["01009900866"], "mapUrl": "", "link": "", "menu": "01009900866"}, {"id": 291, "type": "service", "category": "مراكز صيانة سيارات", "name": "احمد الميكانيكي الفردوس", "phone": "01129217161", "phones": ["01129217161"], "mapUrl": "", "link": "", "menu": "01129217161"}, {"id": 292, "type": "service", "category": "فلاتر مياه", "name": "مصطفي", "phone": "01029873330", "phones": ["01029873330"], "mapUrl": "", "link": "", "menu": "01029873330"}, {"id": 293, "type": "service", "category": "فلاتر مياه", "name": "عم أحمد", "phone": "01157001183", "phones": ["01157001183"], "mapUrl": "", "link": "", "menu": ""}, {"id": 294, "type": "service", "category": "أنابيب غاز", "name": "محمد أنابيب", "phone": "01143283059", "phones": ["01143283059"], "mapUrl": "", "link": "", "menu": "01143283059"}, {"id": 295, "type": "service", "category": "أنابيب غاز", "name": "انابيب", "phone": "01128987712", "phones": ["01128987712"], "mapUrl": "", "link": "", "menu": "01128987712"}, {"id": 296, "type": "service", "category": "فني دش", "name": "دريم سات", "phone": "01022683001", "phones": ["01022683001"], "mapUrl": "", "link": "", "menu": "01022683001"}, {"id": 297, "type": "service", "category": "فني دش", "name": "عبد السلام دش", "phone": "01119133461", "phones": ["01119133461"], "mapUrl": "", "link": "", "menu": "01119133461"}, {"id": 298, "type": "service", "category": "فني دش", "name": "صيانه تيمور دش", "phone": "01554341313", "phones": ["01554341313"], "mapUrl": "", "link": "", "menu": "01554341313"}, {"id": 299, "type": "service", "category": "فني دش", "name": "محمد عناني فني دش", "phone": "01007940237", "phones": ["01007940237"], "mapUrl": "", "link": "", "menu": "01007940237"}, {"id": 300, "type": "service", "category": "فني دش", "name": "محمد دش", "phone": "01110018254", "phones": ["01110018254"], "mapUrl": "", "link": "", "menu": "01110018254"}, {"id": 301, "type": "service", "category": "فني دش", "name": "مؤمن فني دش", "phone": "01157145758", "phones": ["01157145758"], "mapUrl": "", "link": "", "menu": "01157145758"}, {"id": 302, "type": "service", "category": "فني دش", "name": "رمضان فني دش", "phone": "01200100536", "phones": ["01200100536"], "mapUrl": "", "link": "", "menu": "01200100536"}, {"id": 303, "type": "service", "category": "فني دش", "name": "فني دش", "phone": "01126065926", "phones": ["01126065926"], "mapUrl": "", "link": "", "menu": "01126065926"}, {"id": 304, "type": "service", "category": "سباكة", "name": "ابو عبدالله", "phone": "01110927634", "phones": ["01110927634"], "mapUrl": "", "link": "", "menu": ""}, {"id": 305, "type": "service", "category": "سباكة", "name": "ابو انس", "phone": "01119452028", "phones": ["01119452028"], "mapUrl": "", "link": "", "menu": ""}, {"id": 306, "type": "service", "category": "سباكة", "name": "محل زمزم سباك", "phone": "01000207975", "phones": ["01000207975", "01143817206", "01128242001"], "mapUrl": "", "link": "", "menu": "\"527 ب جيش\" • ابراهيم فتحي: • 01000207975 • 01143817206 • مصطفي:01128242001\nأرقام إضافية: 01143817206 / 01128242001"}, {"id": 307, "type": "service", "category": "سباكة", "name": "الحسيني", "phone": "01066281598", "phones": ["01066281598"], "mapUrl": "", "link": "", "menu": ""}, {"id": 308, "type": "service", "category": "سباكة", "name": "محمود", "phone": "01013083796", "phones": ["01013083796"], "mapUrl": "", "link": "", "menu": ""}, {"id": 309, "type": "service", "category": "سباكة", "name": "علاء", "phone": "01012089090", "phones": ["01012089090"], "mapUrl": "", "link": "", "menu": ""}, {"id": 310, "type": "service", "category": "سباكة", "name": "حماده", "phone": "01090849690", "phones": ["01090849690"], "mapUrl": "", "link": "", "menu": ""}, {"id": 311, "type": "service", "category": "سباكة", "name": "شريف", "phone": "01143211833", "phones": ["01143211833", "01111580509"], "mapUrl": "", "link": "", "menu": "سيد:01111580509\nأرقام إضافية: 01111580509"}, {"id": 312, "type": "service", "category": "صيانة سخانات", "name": "عماد", "phone": "01158475222", "phones": ["01158475222", "01005805844", "01020030872"], "mapUrl": "", "link": "", "menu": "حمزه: • 01005805844 • 01020030872\nأرقام إضافية: 01005805844 / 01020030872"}, {"id": 313, "type": "service", "category": "صيانة سخانات", "name": "محمد", "phone": "01228575080", "phones": ["01228575080", "01064087667"], "mapUrl": "", "link": "", "menu": "01228575080 • 01064087667\nأرقام إضافية: 01064087667"}, {"id": 314, "type": "service", "category": "صيانة سخانات", "name": "ايهاب\"سخانات و بوتجازات\"", "phone": "01127541153", "phones": ["01127541153", "01224425835"], "mapUrl": "", "link": "", "menu": "01127541153 • 01224425835\nأرقام إضافية: 01224425835"}, {"id": 315, "type": "service", "category": "صيانة سخانات", "name": "ابو زين\"سخانات و بوتجازات\"", "phone": "01555131272", "phones": ["01555131272", "01117373012"], "mapUrl": "", "link": "", "menu": "\"بيحول الانبوبه لغاز\": • 01555131272 • 01117373012\nأرقام إضافية: 01117373012"}, {"id": 316, "type": "service", "category": "نقل وتروسيكل", "name": "شريف عربيه نقل", "phone": "01091882881", "phones": ["01091882881"], "mapUrl": "", "link": "", "menu": "01091882881"}, {"id": 317, "type": "service", "category": "نقل وتروسيكل", "name": "مصطفي تروسيكل", "phone": "01009564322", "phones": ["01009564322"], "mapUrl": "", "link": "", "menu": "01009564322"}, {"id": 318, "type": "service", "category": "نقل وتروسيكل", "name": "علي تروسيكل", "phone": "01153182115", "phones": ["01153182115"], "mapUrl": "", "link": "", "menu": "01153182115"}, {"id": 319, "type": "service", "category": "نقل وتروسيكل", "name": "شعبان تروسيكل", "phone": "01111706241", "phones": ["01111706241", "01000686345"], "mapUrl": "", "link": "", "menu": "01111706241 • 01000686345\nأرقام إضافية: 01000686345"}, {"id": 320, "type": "service", "category": "نقل وتروسيكل", "name": "تروسيكل", "phone": "01153181164", "phones": ["01153181164"], "mapUrl": "", "link": "", "menu": "01153181164"}, {"id": 321, "type": "service", "category": "مراكز تخاطب", "name": "اكاديميه الاشراق للتخاطب وتنميه المهارات وصعوبة التعلم و تعديل السل...", "phone": "01159600169", "phones": ["01159600169"], "mapUrl": "", "link": "", "menu": "أ/هدايه كامل :01159600169"}, {"id": 322, "type": "service", "category": "مراكز تخاطب", "name": "مركز تخاطب بدايه لتنميه قدرات الطفل وصعوبه التعلم واختبارات ذكاء", "phone": "01068022390", "phones": ["01068022390", "01064897968"], "mapUrl": "", "link": "", "menu": "01068022390 • 01064897968\nأرقام إضافية: 01064897968"}, {"id": 323, "type": "service", "category": "تصوير", "name": "ستوديو دريم\"جيش\"", "phone": "01060108500", "phones": ["01060108500"], "mapUrl": "", "link": "", "menu": "01060108500"}, {"id": 324, "type": "service", "category": "تصوير", "name": "ستوديو تصوير كوداك", "phone": "01005070021", "phones": ["01005070021"], "mapUrl": "", "link": "", "menu": "\"الاستثماري جنب اسواق عادل\"01005070021"}, {"id": 325, "type": "service", "category": "طباعة ودعاية", "name": "ايكتشينو\"طباعه صور علي كافرات وملابس\"", "phone": "01004250412", "phones": ["01004250412"], "mapUrl": "", "link": "", "menu": "01004250412"}, {"id": 326, "type": "service", "category": "طباعة ودعاية", "name": "مودرن تكنولوجي", "phone": "01005817666", "phones": ["01005817666", "01555194366"], "mapUrl": "", "link": "", "menu": "\"334 جيش\" • حملات اعلانيه كامله • طباعه مجلات وكتب وكروت شخصيه ومستندات وبوكليت • فلايرات.بانر.فليكس.فنيل • طباعه ديجيتال.iD • خالد موسي: • 01005817666 • 01555194366\nأرقام إضافية: 01555194366"}, {"id": 327, "type": "service", "category": "تنظيف منازل", "name": "مكتب روان سيرفيس", "phone": "01009849564", "phones": ["01009849564"], "mapUrl": "", "link": "", "menu": ""}, {"id": 328, "type": "service", "category": "تنظيف منازل", "name": "ام رحمه", "phone": "01061350465", "phones": ["01061350465"], "mapUrl": "", "link": "", "menu": ""}, {"id": 329, "type": "service", "category": "تنظيف منازل", "name": "ام وليد", "phone": "01152498704", "phones": ["01152498704"], "mapUrl": "", "link": "", "menu": ""}, {"id": 330, "type": "service", "category": "تنظيف منازل", "name": "ام يونس", "phone": "01121772073", "phones": ["01121772073", "01031362545"], "mapUrl": "", "link": "", "menu": "01121772073 • 01031362545\nأرقام إضافية: 01031362545"}, {"id": 331, "type": "service", "category": "تنظيف منازل", "name": "شركه 3m service", "phone": "01126671441", "phones": ["01126671441"], "mapUrl": "", "link": "", "menu": "\"شركه نظافه شوارع الفردوس\" • 01126671441"}, {"id": 332, "type": "service", "category": "مطاعم", "name": "حضرموت فردوس", "phone": "01094469828", "phones": ["01094469828"], "mapUrl": "", "link": "", "menu": "01094469828"}, {"id": 333, "type": "service", "category": "مطاعم", "name": "مطعم الهيثم السوري", "phone": "01125993593", "phones": ["01125993593", "01093713940"], "mapUrl": "", "link": "", "menu": "\"سنتر 500\" • 01125993593 • 01093713940\nأرقام إضافية: 01093713940"}, {"id": 334, "type": "service", "category": "مطاعم", "name": "حلقه السمك", "phone": "01008744887", "phones": ["01008744887"], "mapUrl": "", "link": "", "menu": "01008744887"}, {"id": 335, "type": "service", "category": "مطاعم", "name": "التوحيد اسماك", "phone": "01060589492", "phones": ["01060589492"], "mapUrl": "", "link": "", "menu": "\"جاهز أو فريش\" • 01060589492"}, {"id": 336, "type": "service", "category": "مطاعم", "name": "التوحيد شوي فراخ", "phone": "01158714212", "phones": ["01158714212"], "mapUrl": "", "link": "", "menu": "01158714212"}, {"id": 337, "type": "service", "category": "مطاعم", "name": "القائد للمشويات", "phone": "01097214948", "phones": ["01097214948", "01111083328", "01032987879"], "mapUrl": "", "link": "", "menu": "واتس اب:01097214948 • للطلبات:01111083328 • فودافون كاش:01032987879\nأرقام إضافية: 01111083328 / 01032987879"}, {"id": 338, "type": "service", "category": "مطاعم", "name": "مطعم برام اند جريل", "phone": "01009904948", "phones": ["01009904948"], "mapUrl": "", "link": "", "menu": "01009904948"}, {"id": 339, "type": "service", "category": "مطاعم", "name": "العثيم", "phone": "01145367322", "phones": ["01145367322"], "mapUrl": "", "link": "", "menu": "01145367322"}, {"id": 340, "type": "service", "category": "مطاعم", "name": "بيتزا حماده", "phone": "01151214603", "phones": ["01151214603"], "mapUrl": "", "link": "", "menu": "01151214603"}, {"id": 341, "type": "service", "category": "مطاعم", "name": "بيتزا الملوك", "phone": "01019958846", "phones": ["01019958846"], "mapUrl": "", "link": "", "menu": "01019958846"}, {"id": 342, "type": "service", "category": "مطاعم", "name": "بيتزا الزعيم", "phone": "01108581489", "phones": ["01108581489"], "mapUrl": "", "link": "", "menu": "01108581489"}, {"id": 343, "type": "service", "category": "مطاعم", "name": "مطعم كريب تيفا\"أمام النادي\"", "phone": "01093934275", "phones": ["01093934275"], "mapUrl": "", "link": "", "menu": "01093934275"}, {"id": 344, "type": "service", "category": "مطاعم", "name": "غرام الشام \"الاستثماري\"", "phone": "01020724198", "phones": ["01020724198"], "mapUrl": "", "link": "", "menu": "01020724198"}, {"id": 345, "type": "service", "category": "مطاعم", "name": "المحبه السوري\"الاستثماري\"", "phone": "01142370209", "phones": ["01142370209"], "mapUrl": "", "link": "", "menu": "01142370209"}, {"id": 346, "type": "service", "category": "مطاعم", "name": "شلقامي كبابجي", "phone": "01090502821", "phones": ["01090502821"], "mapUrl": "", "link": "", "menu": "01090502821"}, {"id": 347, "type": "service", "category": "مطاعم", "name": "عمر الشيخ مشويات", "phone": "01147861678", "phones": ["01147861678"], "mapUrl": "", "link": "", "menu": "01147861678"}, {"id": 348, "type": "service", "category": "مطاعم", "name": "مطعم سمك القرش", "phone": "01128940557", "phones": ["01128940557"], "mapUrl": "", "link": "", "menu": "\"سنتر 600\" • 01128940557"}, {"id": 349, "type": "service", "category": "مطاعم", "name": "اسماك ومشويات الفردوس", "phone": "01221613578", "phones": ["01221613578", "01030586646", "01100400002", "01098788156"], "mapUrl": "", "link": "", "menu": "\"بجوار محمصات الرحمه\" • 01221613578 • 01030586646 • 01100400002 • :مطعم ابن حميدو للاسماك\"الجيش\" • 01098788156\nأرقام إضافية: 01030586646 / 01100400002 / 01098788156"}, {"id": 350, "type": "service", "category": "مطاعم", "name": "مطعم لقمه فول و طعميه", "phone": "01107764534", "phones": ["01107764534", "01107764535"], "mapUrl": "", "link": "", "menu": "\"جيش 400\" • 01107764534 • 01107764535\nأرقام إضافية: 01107764535"}, {"id": 351, "type": "service", "category": "مطاعم", "name": "مطعم stars فول وطعميه", "phone": "01010877660", "phones": ["01010877660"], "mapUrl": "", "link": "", "menu": "01010877660"}, {"id": 352, "type": "service", "category": "مطاعم", "name": "مطعم فول الفيومي", "phone": "01090284175", "phones": ["01090284175"], "mapUrl": "", "link": "", "menu": "01090284175"}, {"id": 353, "type": "service", "category": "مطاعم", "name": "مطعم فلفله", "phone": "01148290002", "phones": ["01148290002"], "mapUrl": "", "link": "", "menu": "01148290002"}, {"id": 354, "type": "service", "category": "مطاعم", "name": "مطعم رسلان", "phone": "01141500558", "phones": ["01141500558"], "mapUrl": "", "link": "", "menu": "01141500558"}, {"id": 355, "type": "service", "category": "مطاعم", "name": "كبده ومخ شرقاوي", "phone": "01093997898", "phones": ["01093997898", "01008411248", "01142408422"], "mapUrl": "", "link": "", "menu": "\"مول 2go\" • 01093997898 • 01008411248 • 01142408422\nأرقام إضافية: 01008411248 / 01142408422"}, {"id": 356, "type": "service", "category": "مطاعم", "name": "مطعم خبزينو", "phone": "16652", "phones": ["16652"], "mapUrl": "", "link": "", "menu": "16652"}, {"id": 357, "type": "service", "category": "مطاعم", "name": "الشبراوي", "phone": "15475", "phones": ["15475"], "mapUrl": "", "link": "", "menu": "15475"}, {"id": 358, "type": "service", "category": "مطاعم", "name": "كشري التحرير", "phone": "19719", "phones": ["19719"], "mapUrl": "", "link": "", "menu": "19719"}, {"id": 359, "type": "service", "category": "مطاعم", "name": "مطعم pizza moza", "phone": "01107343010", "phones": ["01107343010", "01117882688"], "mapUrl": "", "link": "", "menu": "\"مول 2go\" • 01107343010 • 01117882688\nأرقام إضافية: 01117882688"}, {"id": 360, "type": "service", "category": "مطاعم", "name": "مطعم دمشقي", "phone": "01096626262", "phones": ["01096626262"], "mapUrl": "", "link": "", "menu": "\"مول 2go\" • 01096626262"}, {"id": 361, "type": "service", "category": "حلويات", "name": "حلواني الجندي شيف حامد", "phone": "01128085166", "phones": ["01128085166", "01224357295"], "mapUrl": "", "link": "", "menu": "\"جنب مستشفي العسكري في اخر شارع بتاع محل ايسل\" • 01128085166 • 01224357295\nأرقام إضافية: 01224357295"}, {"id": 362, "type": "service", "category": "حلويات", "name": "yum yum", "phone": "01033831342", "phones": ["01033831342"], "mapUrl": "", "link": "", "menu": "01033831342"}, {"id": 363, "type": "service", "category": "حلويات", "name": "كوكيز لاند", "phone": "01150288114", "phones": ["01150288114"], "mapUrl": "", "link": "", "menu": "01150288114"}, {"id": 364, "type": "service", "category": "حلويات", "name": "حلواني الورده الشاميه", "phone": "01102479038", "phones": ["01102479038", "01273490007"], "mapUrl": "", "link": "", "menu": "\"85 عمارات الشرطه بجوار مكتب البريد.اجازه الاتنين\" • 01102479038 • 01273490007\nأرقام إضافية: 01273490007"}, {"id": 365, "type": "service", "category": "حلويات", "name": "مونجيني", "phone": "01019557255", "phones": ["01019557255"], "mapUrl": "", "link": "", "menu": "\"كحك وبسكوت.كاندي.مخبوزات.حلويات شرقيه\"01019557255"}, {"id": 366, "type": "service", "category": "حلويات", "name": "الشيف ناهد\"حلويات.عيش\"", "phone": "01096633024", "phones": ["01096633024"], "mapUrl": "", "link": "", "menu": "01096633024"}, {"id": 367, "type": "service", "category": "حلويات", "name": "كاندي روما", "phone": "01151786858", "phones": ["01151786858"], "mapUrl": "", "link": "", "menu": "01151786858"}, {"id": 368, "type": "service", "category": "حلويات", "name": "نجلاء حلويات", "phone": "01124509030", "phones": ["01124509030"], "mapUrl": "", "link": "", "menu": "01124509030"}, {"id": 369, "type": "service", "category": "حلويات", "name": "يايا سويت", "phone": "01103230245", "phones": ["01103230245"], "mapUrl": "", "link": "", "menu": "01103230245"}, {"id": 370, "type": "service", "category": "حلويات", "name": "Basmala cake", "phone": "01098442771", "phones": ["01098442771"], "mapUrl": "", "link": "", "menu": "01098442771"}, {"id": 371, "type": "service", "category": "حلويات", "name": "Smiley sweets", "phone": "01120443431", "phones": ["01120443431"], "mapUrl": "", "link": "", "menu": "01120443431"}, {"id": 372, "type": "service", "category": "حلويات", "name": "Nada cake", "phone": "01553279792", "phones": ["01553279792"], "mapUrl": "", "link": "", "menu": "01553279792"}, {"id": 373, "type": "service", "category": "حلويات", "name": "Aya cake", "phone": "01116228424", "phones": ["01116228424"], "mapUrl": "", "link": "", "menu": "01116228424"}, {"id": 374, "type": "service", "category": "مخابز", "name": "فرن ساليزون\"جيش\"", "phone": "01008552422", "phones": ["01008552422", "01005676299"], "mapUrl": "", "link": "", "menu": "01008552422 • 01005676299\nأرقام إضافية: 01005676299"}, {"id": 375, "type": "service", "category": "مخابز", "name": "فرن الخبز الذهبي", "phone": "01100017389", "phones": ["01100017389"], "mapUrl": "", "link": "", "menu": "\"الاستثماري سنتر التاني جنب اسواق عادل\": • 01100017389"}, {"id": 376, "type": "service", "category": "مخابز", "name": "بيت الخباز", "phone": "01114493046", "phones": ["01114493046", "01114493049"], "mapUrl": "", "link": "", "menu": "\"سنتر الاول شرطه\" • \"حلويات ومخبوزات\" • 01114493046 • 01114493049\nأرقام إضافية: 01114493049"}, {"id": 377, "type": "service", "category": "مخابز", "name": "هيلثي بيتيس", "phone": "01096633024", "phones": ["01096633024"], "mapUrl": "", "link": "", "menu": "\"مخبوزات وعيش صحي\" • 01096633024"}, {"id": 378, "type": "service", "category": "مخابز", "name": "فرن الباشا", "phone": "01003904555", "phones": ["01003904555"], "mapUrl": "", "link": "", "menu": "01003904555"}, {"id": 379, "type": "service", "category": "أكل بيتي وتسوية", "name": "علي تسويه", "phone": "01119121353", "phones": ["01119121353"], "mapUrl": "", "link": "", "menu": "01119121353"}, {"id": 380, "type": "service", "category": "أكل بيتي وتسوية", "name": "شادن لقمه هنيه", "phone": "01124420611", "phones": ["01124420611"], "mapUrl": "", "link": "", "menu": "01124420611"}, {"id": 381, "type": "service", "category": "أكل بيتي وتسوية", "name": "تفريز خضار وباذنجان متقور جاهز فريش", "phone": "01110819853", "phones": ["01110819853"], "mapUrl": "", "link": "", "menu": "ام شهد 01110819853"}, {"id": 382, "type": "service", "category": "أكل بيتي وتسوية", "name": "مطبخ سوما", "phone": "01033087370", "phones": ["01033087370"], "mapUrl": "", "link": "", "menu": "\"اكل بيتي وعزومات\" • 01033087370"}, {"id": 383, "type": "service", "category": "أكل بيتي وتسوية", "name": "اكله هنيه", "phone": "01119121353", "phones": ["01119121353"], "mapUrl": "", "link": "", "menu": "01119121353"}, {"id": 384, "type": "service", "category": "أكل بيتي وتسوية", "name": "cheese fries\"D&fM&M\"", "phone": "01551262122", "phones": ["01551262122"], "mapUrl": "", "link": "", "menu": "\"تفريز.علي تسويه\" • 01551262122"}, {"id": 385, "type": "service", "category": "أكل بيتي وتسوية", "name": "تناتيش نشوي", "phone": "01157796395", "phones": ["01157796395"], "mapUrl": "", "link": "", "menu": "\"جميع الحلويات ومخبوزات ومنتجات الفلاحي ولحوم و دواجن\"01157796395"}, {"id": 386, "type": "service", "category": "أكل بيتي وتسوية", "name": "بهارات قرنفله", "phone": "01142297717", "phones": ["01142297717"], "mapUrl": "", "link": "", "menu": "\"طازه بيور الطحن بالطلب قبلها بيوم بدون اضافات ومواد حافظه واطعمه صناعيه\"01142297717"}, {"id": 387, "type": "service", "category": "أكل بيتي وتسوية", "name": "محل ميت هاوس", "phone": "01126217346", "phones": ["01126217346"], "mapUrl": "", "link": "", "menu": "\"فراخ.لحمه.اكل علي تسويه\" • 01126217346"}, {"id": 388, "type": "service", "category": "أكل بيتي وتسوية", "name": "سمسمه الاكل البيتي", "phone": "01095170252", "phones": ["01095170252"], "mapUrl": "", "link": "", "menu": "01095170252"}, {"id": 389, "type": "service", "category": "أكل بيتي وتسوية", "name": "كاترينج الاكل بيتي علي تسويه", "phone": "01014519599", "phones": ["01014519599"], "mapUrl": "", "link": "", "menu": ""}, {"id": 390, "type": "service", "category": "عصائر", "name": "محل فروت فرغلي", "phone": "01019756511", "phones": ["01019756511", "01557337726", "01158039968", "01011345268"], "mapUrl": "", "link": "", "menu": "\"سنتر الاول شرطه\" • 01019756511 • 01557337726 • واتس اب/ • 01158039968 • 01011345268\nأرقام إضافية: 01557337726 / 01158039968 / 01011345268"}, {"id": 391, "type": "service", "category": "عصائر", "name": "محل عصير صدفه", "phone": "01141831624", "phones": ["01141831624", "01141831523"], "mapUrl": "", "link": "", "menu": "\"الاستثماري سنتر تاني\" • 01141831624 • 01141831523\nأرقام إضافية: 01141831523"}, {"id": 392, "type": "service", "category": "مقليات ومحمصات", "name": "مقله الرحاب\"سور نادي1\"", "phone": "01101059424", "phones": ["01101059424", "01028700937"], "mapUrl": "", "link": "", "menu": "\"بيطحن بن أودامك.محمصات\" • 01101059424 • 01028700937\nأرقام إضافية: 01028700937"}, {"id": 393, "type": "service", "category": "مقليات ومحمصات", "name": "مقله النجار جيش", "phone": "01033664991", "phones": ["01033664991"], "mapUrl": "", "link": "", "menu": "\"مكسرات.بن.سناك\" • 01033664991"}, {"id": 394, "type": "service", "category": "مقليات ومحمصات", "name": "جيجي", "phone": "01020994989", "phones": ["01020994989"], "mapUrl": "", "link": "", "menu": "\"طحينه.زبدات مكسرات.مكسرات\" • 01020994989"}, {"id": 395, "type": "service", "category": "مقليات ومحمصات", "name": "بن ومحمصات بدراوي", "phone": "01119114911", "phones": ["01119114911", "01500444911"], "mapUrl": "", "link": "", "menu": "بن درجه اولي • \"12ز.ش صفا ومروه سنتر تاني\"\"بن.مكسرات.سناك\" • 01119114911 • 01500444911\nأرقام إضافية: 01500444911"}, {"id": 396, "type": "service", "category": "مقليات ومحمصات", "name": "محمصات وبن الرحمه\"شرطه\"", "phone": "01044132215", "phones": ["01044132215"], "mapUrl": "", "link": "", "menu": "\"بن.مقرمشات.شيكولاتات • تسالي.لوازم السبوع\" • 01044132215"}, {"id": 397, "type": "service", "category": "مقليات ومحمصات", "name": "مقله بيت السعاده", "phone": "01123043515", "phones": ["01123043515"], "mapUrl": "", "link": "", "menu": "\"175 أ الجيش أمام نادي 1) • \"تشوكلت.بن.ايس كريم.كاندي.حلويات.مكسرات\" • 01123043515"}, {"id": 398, "type": "service", "category": "مقليات ومحمصات", "name": "محمصات ابو عمر", "phone": "01091952420", "phones": ["01091952420"], "mapUrl": "", "link": "", "menu": "01091952420"}, {"id": 399, "type": "service", "category": "مقليات ومحمصات", "name": "محمصات مليكه", "phone": "01025149836", "phones": ["01025149836"], "mapUrl": "", "link": "", "menu": "01025149836"}, {"id": 400, "type": "service", "category": "مقليات ومحمصات", "name": "محمصات ابو برين", "phone": "01152289391", "phones": ["01152289391"], "mapUrl": "", "link": "", "menu": "\"مول 2go\" • 01152289391"}, {"id": 401, "type": "service", "category": "هاند ميد", "name": "مدام نيفين أمن العام", "phone": "01022009502", "phones": ["01022009502", "01222658692"], "mapUrl": "", "link": "", "menu": "01022009502 • 01222658692\nأرقام إضافية: 01222658692"}, {"id": 402, "type": "service", "category": "هاند ميد", "name": "مامت لينا الجيش", "phone": "01033588359", "phones": ["01033588359"], "mapUrl": "", "link": "", "menu": ""}, {"id": 403, "type": "service", "category": "تحفيظ قرآن", "name": "الحاجه سعديه كبار وصغار", "phone": "01116688389", "phones": ["01116688389"], "mapUrl": "", "link": "", "menu": ""}, {"id": 404, "type": "service", "category": "تحفيظ قرآن", "name": "دار الحمد حفظ قران", "phone": "01020469621", "phones": ["01020469621"], "mapUrl": "", "link": "", "menu": "ميس حنان: • 01020469621"}, {"id": 405, "type": "service", "category": "تحفيظ قرآن", "name": "دار الحمد حفظ قران", "phone": "01112464177", "phones": ["01112464177"], "mapUrl": "", "link": "", "menu": "ميس صبريه: • 01112464177"}, {"id": 406, "type": "service", "category": "تحفيظ قرآن", "name": "دار المجد تحفيظ قران", "phone": "01552892905", "phones": ["01552892905"], "mapUrl": "", "link": "", "menu": "01552892905"}, {"id": 407, "type": "service", "category": "تحفيظ قرآن", "name": "مؤسسه الشيخ الحصري", "phone": "01065418366", "phones": ["01065418366", "01050800446"], "mapUrl": "", "link": "", "menu": "دار خدمه القران الكريم مع شيخ عبد العليم علي فرع الفردوس\"عماره الحصري بعمارات الاستثماري خلف مسجد الهدي شارع فيلا قطب\" • 01065418366 • 01050800446\nأرقام إضافية: 01050800446"}, {"id": 408, "type": "service", "category": "تحفيظ قرآن", "name": "محفظه قران بنات وسيدات وأطفال خبره 20 سنه", "phone": "01155465996", "phones": ["01155465996"], "mapUrl": "", "link": "", "menu": "بالتجويد وتفسير وعقيده وأحاديث نبويه • سلوي البدوي: • 01155465996"}, {"id": 409, "type": "service", "category": "تحفيظ قرآن", "name": "ميس زهره", "phone": "01060559889", "phones": ["01060559889"], "mapUrl": "", "link": "", "menu": "01060559889"}, {"id": 410, "type": "service", "category": "تحفيظ قرآن", "name": "ميس سميحه تحفيظ قران", "phone": "01127813881", "phones": ["01127813881"], "mapUrl": "", "link": "", "menu": "01127813881"}, {"id": 411, "type": "service", "category": "تحفيظ قرآن", "name": "ميس أية تحفيظ قران", "phone": "01101873683", "phones": ["01101873683"], "mapUrl": "", "link": "", "menu": "\"تجويد وتفسير\" • 01101873683 • 🌷 قال رسول الله ﷺ: \"خيركم من تعلم القرآن وعلَّمه\""}, {"id": 412, "type": "service", "category": "موبايلات", "name": "محل ايسل\"جيش\"", "phone": "01026408962", "phones": ["01026408962"], "mapUrl": "", "link": "", "menu": "أ/اسلام:01026408962"}, {"id": 413, "type": "service", "category": "موبايلات", "name": "محل 8k \"الجيش\"", "phone": "01025446000", "phones": ["01025446000"], "mapUrl": "", "link": "", "menu": "01025446000"}, {"id": 414, "type": "service", "category": "موبايلات", "name": "محل 4g\"سنتر الاول شرطه\"", "phone": "01090007915", "phones": ["01090007915"], "mapUrl": "", "link": "", "menu": "01090007915"}, {"id": 415, "type": "service", "category": "موبايلات", "name": "محل ناجي فون\"سنتر الاول شرطه\"", "phone": "01010921800", "phones": ["01010921800"], "mapUrl": "", "link": "", "menu": ""}, {"id": 416, "type": "service", "category": "موبايلات", "name": "محل ابو الورد فون\"الاستثماري\"", "phone": "01033668422", "phones": ["01033668422"], "mapUrl": "", "link": "", "menu": "01033668422"}, {"id": 417, "type": "service", "category": "محلات", "name": "محل عمر افندي", "phone": "01128631238", "phones": ["01128631238"], "mapUrl": "", "link": "", "menu": "01128631238"}, {"id": 418, "type": "service", "category": "محلات", "name": "محل زينه بيت الطبيعه", "phone": "01150885251", "phones": ["01150885251"], "mapUrl": "", "link": "", "menu": "\"519 أ جيش\" • 01150885251"}, {"id": 419, "type": "service", "category": "محلات", "name": "محل ولي العهد مستلزمات منزليه", "phone": "01092126929", "phones": ["01092126929", "01114266452", "01150784397", "01145500499"], "mapUrl": "", "link": "", "menu": "01092126929\"جيش\" • 01114266452 • 01150784397 • 01145500499\nأرقام إضافية: 01114266452 / 01150784397 / 01145500499"}, {"id": 420, "type": "service", "category": "ملابس وأزياء", "name": "محل TAJ ملابس", "phone": "01070340342", "phones": ["01070340342"], "mapUrl": "", "link": "", "menu": "\"331 جيش امام بنزينه وطنيه • يوجد توصيل وجروب واتس\" • 01070340342"}, {"id": 421, "type": "service", "category": "محلات", "name": "محل زجاج", "phone": "01119088177", "phones": ["01119088177"], "mapUrl": "", "link": "", "menu": ""}, {"id": 422, "type": "service", "category": "محلات", "name": "محل زجاج اسامه", "phone": "01146057989", "phones": ["01146057989"], "mapUrl": "", "link": "", "menu": "01146057989"}, {"id": 423, "type": "service", "category": "محلات", "name": "محل نيلي\"109جيش\"", "phone": "01154454236", "phones": ["01154454236"], "mapUrl": "", "link": "", "menu": "01154454236"}, {"id": 424, "type": "service", "category": "منظفات", "name": "محل جودي مستلزمات منزليه ومنظفات\"215 جيش\"", "phone": "01118586320", "phones": ["01118586320"], "mapUrl": "", "link": "", "menu": "01118586320"}, {"id": 425, "type": "service", "category": "عطور ومستحضرات", "name": "محل زهره الخليج\"عطور\"", "phone": "01115066167", "phones": ["01115066167"], "mapUrl": "", "link": "", "menu": "01115066167"}, {"id": 426, "type": "service", "category": "ملابس وأزياء", "name": "محل اميره الفردوس", "phone": "01151020111", "phones": ["01151020111"], "mapUrl": "", "link": "", "menu": "\"545 ب جيش\"\"لبس\" • 01151020111"}, {"id": 427, "type": "service", "category": "محلات", "name": "محل دكتور \"تصليح احذيه وشنط\"", "phone": "01116233256", "phones": ["01116233256"], "mapUrl": "", "link": "", "menu": ""}, {"id": 428, "type": "service", "category": "ملابس وأزياء", "name": "محل ايشارب واسكارف\"لبس\"", "phone": "01014155427", "phones": ["01014155427"], "mapUrl": "", "link": "", "menu": "\"سنتر تاني بجوار اسواق العثيم الاستثماري\" • 01014155427"}, {"id": 429, "type": "service", "category": "محلات", "name": "محل هابي هوم", "phone": "01006523046", "phones": ["01006523046"], "mapUrl": "", "link": "", "menu": "\"124 أ جيش امام حضانه تويت\"\"الادوات منزليه وديكور وهدايه ولعب اطفال و تحف و اكسسورات ومستلزمات رمضان\" • 01006523046"}, {"id": 430, "type": "service", "category": "منظفات", "name": "محل المصريه", "phone": "01554548122", "phones": ["01554548122"], "mapUrl": "", "link": "", "menu": "\"الاستثماري سنتر تاني بجوار مكتبه تلوين\" • \"منظفات ومواد تعبئه وتغليف\" • 01554548122"}, {"id": 431, "type": "service", "category": "حلويات", "name": "محل الجوهره", "phone": "01115333672", "phones": ["01115333672", "01118139045"], "mapUrl": "", "link": "", "menu": "\"232 جيش بجوار ماركت الامل\" • \"حلو و حادق وتفريزات\" • 01115333672 • 01118139045\nأرقام إضافية: 01118139045"}, {"id": 432, "type": "service", "category": "محلات", "name": "محل برنسيس ليدي", "phone": "01124444084", "phones": ["01124444084"], "mapUrl": "", "link": "", "menu": "\"خلف مدرسه ماسترز جنب صيدليه د/عاطف 114 شرطه\" • 01124444084"}, {"id": 433, "type": "service", "category": "محلات", "name": "محل كولكشن", "phone": "01010230821", "phones": ["01010230821"], "mapUrl": "", "link": "", "menu": "\"مستلزمات اعياد ميلاد\" • 01010230821"}, {"id": 434, "type": "service", "category": "حلويات", "name": "محل درب السعاده", "phone": "01559976663", "phones": ["01559976663"], "mapUrl": "", "link": "", "menu": "\"خامات ومستلزمات الحلواني\" • \"الاستثماري ش مسجد الهدي\" • 01559976663"}, {"id": 435, "type": "service", "category": "محلات", "name": "محل الطويل", "phone": "01027200593", "phones": ["01027200593"], "mapUrl": "", "link": "", "menu": "01027200593"}, {"id": 436, "type": "service", "category": "محلات", "name": "اتليهات الامارات", "phone": "01008067039", "phones": ["01008067039"], "mapUrl": "", "link": "", "menu": "\"12 ش الأمن العام إمام اتيليه سمر للزفاف\" • 01008067039"}, {"id": 437, "type": "service", "category": "ملابس وأزياء", "name": "رحاب فساتين سواريه", "phone": "01120905104", "phones": ["01120905104"], "mapUrl": "", "link": "", "menu": "01120905104"}, {"id": 438, "type": "service", "category": "محلات", "name": "محل زهره", "phone": "01098125107", "phones": ["01098125107"], "mapUrl": "", "link": "", "menu": "01098125107"}, {"id": 439, "type": "service", "category": "ملابس وأزياء", "name": "محل fimka\"ملابس\"", "phone": "01005003531", "phones": ["01005003531"], "mapUrl": "", "link": "", "menu": "\"الاستثماري امام مطعم نور\" • 01005003531"}, {"id": 440, "type": "service", "category": "فنيين المدينة", "name": "خالد \"لعمل جميع انواع مفاتيح+اصلاح وتركيب سنتر لوك+برمجه ريموتات فت...", "phone": "01125637224", "phones": ["01125637224", "01011674131"], "mapUrl": "", "link": "", "menu": "للتواصل:01125637224 • واتس اب:01011674131\nأرقام إضافية: 01011674131"}, {"id": 441, "type": "service", "category": "بصريات", "name": "محل بصريات البتول", "phone": "01197369969", "phones": ["01197369969"], "mapUrl": "", "link": "", "menu": "01197369969"}, {"id": 442, "type": "service", "category": "منظفات", "name": "منظفات مكه", "phone": "01092336683", "phones": ["01092336683"], "mapUrl": "", "link": "", "menu": ""}, {"id": 443, "type": "service", "category": "منظفات", "name": "منظفات الحمد", "phone": "01157544464", "phones": ["01157544464"], "mapUrl": "", "link": "", "menu": ""}, {"id": 444, "type": "service", "category": "منظفات", "name": "منظفات الرحمن", "phone": "01140323800", "phones": ["01140323800", "01119751600"], "mapUrl": "", "link": "", "menu": "01140323800 • 01119751600\nأرقام إضافية: 01119751600"}, {"id": 445, "type": "service", "category": "خدمات الوفاة", "name": "ام زياد", "phone": "01066946234", "phones": ["01066946234"], "mapUrl": "", "link": "", "menu": ""}, {"id": 446, "type": "service", "category": "خدمات الوفاة", "name": "ام عبدالله", "phone": "01028544438", "phones": ["01028544438"], "mapUrl": "", "link": "", "menu": ""}, {"id": 447, "type": "service", "category": "جيم ولياقة", "name": "pyramids gym", "phone": "01220627297", "phones": ["01220627297"], "mapUrl": "", "link": "", "menu": "01220627297"}, {"id": 448, "type": "service", "category": "جيم ولياقة", "name": "storm gym\"الزهور\"", "phone": "01145148672", "phones": ["01145148672"], "mapUrl": "", "link": "", "menu": "01145148672"}, {"id": 449, "type": "service", "category": "جيم ولياقة", "name": "twenty gym&spa", "phone": "01550705410", "phones": ["01550705410"], "mapUrl": "", "link": "", "menu": "\"للسيدات\": • \"الاستثماري.ش مسجد الهدي\" • 01550705410"}, {"id": 450, "type": "service", "category": "جيم ولياقة", "name": "نوح جيم \"للسيدات\"", "phone": "01066135344", "phones": ["01066135344"], "mapUrl": "", "link": "", "menu": "01066135344"}, {"id": 451, "type": "service", "category": "جيم ولياقة", "name": "x fit gym\"الاستثماري\"", "phone": "01111370229", "phones": ["01111370229"], "mapUrl": "", "link": "", "menu": "01111370229"}, {"id": 452, "type": "service", "category": "أكاديميات ورياضة", "name": "اكاديميه جمباز", "phone": "01111212436", "phones": ["01111212436", "01093745483"], "mapUrl": "", "link": "", "menu": "Gymazing hup • بجوار مسجد الإيمان الجيش • كابتن محمود الشاعر: • 01111212436 • 01093745483\nأرقام إضافية: 01093745483"}, {"id": 453, "type": "service", "category": "أكاديميات ورياضة", "name": "اكاديميه اوليمبيك فيتنيس للجمباز", "phone": "01044543824", "phones": ["01044543824"], "mapUrl": "", "link": "", "menu": "\"استثماري ش ابو بكر صديق عماره 9ذ بجوار صيدليه محمد عمار قرب بوابه زويل\" • 01044543824"}, {"id": 454, "type": "service", "category": "أكاديميات ورياضة", "name": "اكاديميه فيوتشر لكره القدم", "phone": "01113937450", "phones": ["01113937450", "01112174014"], "mapUrl": "", "link": "", "menu": "\"داخل معهد الاهرامات الهندسيه\" • 01113937450 • 01112174014\nأرقام إضافية: 01112174014"}, {"id": 455, "type": "service", "category": "أكاديميات ورياضة", "name": "بيراميدز اكاديمي", "phone": "01000245494", "phones": ["01000245494"], "mapUrl": "", "link": "", "menu": "\"في ضهر معهد الهندسه\" • 01000245494"}, {"id": 456, "type": "service", "category": "أكاديميات ورياضة", "name": "سينشي ايكيدو اكاديمي", "phone": "01554502292", "phones": ["01554502292"], "mapUrl": "", "link": "", "menu": "01554502292"}, {"id": 457, "type": "service", "category": "أكاديميات ورياضة", "name": "تعليم ركوب العجل", "phone": "01211424357", "phones": ["01211424357"], "mapUrl": "", "link": "", "menu": "She can ride • 01211424357 • حدائق اكتوبر.دجله جاردنز.فردوس شرطه وجيش.دريم لاند.حدائق الاهرام.جاردن سيتي.شيخ زايد.الهرم.تجمع الاول.مصر جديده.الدقي.زمالك.معادي.اسكندريه.منصوره"}, {"id": 458, "type": "service", "category": "حضانات ودروس", "name": "حضانه", "phone": "01066645361", "phones": ["01066645361"], "mapUrl": "", "link": "", "menu": "01066645361"}, {"id": 459, "type": "service", "category": "حضانات ودروس", "name": "حضانه ديسكفيري", "phone": "01022472500", "phones": ["01022472500"], "mapUrl": "", "link": "", "menu": "01022472500"}, {"id": 460, "type": "service", "category": "حضانات ودروس", "name": "حضانه تويتي", "phone": "01005873546", "phones": ["01005873546"], "mapUrl": "", "link": "", "menu": "01005873546"}, {"id": 461, "type": "service", "category": "حضانات ودروس", "name": "حضانه i can academy", "phone": "01125525160", "phones": ["01125525160"], "mapUrl": "", "link": "", "menu": "01125525160"}, {"id": 462, "type": "service", "category": "مدرسين ودروس", "name": "مدرس اسباني", "phone": "01151333363", "phones": ["01151333363"], "mapUrl": "", "link": "", "menu": "علي خاطر:01151333363"}, {"id": 463, "type": "service", "category": "مدرسين ودروس", "name": "مدرس فيزيا", "phone": "01118774796", "phones": ["01118774796"], "mapUrl": "", "link": "", "menu": "عبدالفتاح:01118774796"}, {"id": 464, "type": "service", "category": "مدرسين ودروس", "name": "ميس تأسيس", "phone": "01552967709", "phones": ["01552967709"], "mapUrl": "", "link": "", "menu": "ساره:01552967709"}, {"id": 465, "type": "service", "category": "مدرسين ودروس", "name": "مدرس ماث اعدادي ابراهيم", "phone": "01003036299", "phones": ["01003036299"], "mapUrl": "", "link": "", "menu": ""}, {"id": 466, "type": "service", "category": "مدرسين ودروس", "name": "مدرس ماث اعدادي", "phone": "01110155950", "phones": ["01110155950"], "mapUrl": "", "link": "", "menu": "محمود متولي:01110155950"}, {"id": 467, "type": "service", "category": "مدرسين ودروس", "name": "مدرس ماث اعدادي", "phone": "01140425506", "phones": ["01140425506"], "mapUrl": "", "link": "", "menu": "بدوي:01140425506"}, {"id": 468, "type": "service", "category": "مدرسين ودروس", "name": "مدرس عربي ثانوي", "phone": "01012867685", "phones": ["01012867685"], "mapUrl": "", "link": "", "menu": "هاني الغازي:01012867685"}, {"id": 469, "type": "service", "category": "مدرسين ودروس", "name": "ميس عربي", "phone": "01123123249", "phones": ["01123123249"], "mapUrl": "", "link": "", "menu": "ناهد:01123123249"}, {"id": 470, "type": "service", "category": "مدرسين ودروس", "name": "مدرس E ثانوي", "phone": "01119505470", "phones": ["01119505470"], "mapUrl": "", "link": "", "menu": "عصام الزناتي:01119505470"}, {"id": 471, "type": "service", "category": "مدرسين ودروس", "name": "ميس دراسات اجتماعيه", "phone": "01010339647", "phones": ["01010339647"], "mapUrl": "", "link": "", "menu": "منه:01010339647"}, {"id": 472, "type": "service", "category": "مدرسين ودروس", "name": "ميس الماني ثانوي", "phone": "01067715605", "phones": ["01067715605"], "mapUrl": "", "link": "", "menu": "01067715605"}, {"id": 473, "type": "service", "category": "مدرسين ودروس", "name": "ميس سلمي جمال عربي", "phone": "01155262041", "phones": ["01155262041"], "mapUrl": "", "link": "", "menu": "01155262041"}, {"id": 474, "type": "service", "category": "مدرسين ودروس", "name": "ميس بسمه تأسيس لحد 3 سنين", "phone": "01091791905", "phones": ["01091791905"], "mapUrl": "", "link": "", "menu": ""}, {"id": 475, "type": "service", "category": "مدرسين ودروس", "name": "ميس رشا ساينس ابتدائي", "phone": "01024075277", "phones": ["01024075277"], "mapUrl": "", "link": "", "menu": "\"646 جيش\" • 01024075277"}, {"id": 476, "type": "service", "category": "مدرسين ودروس", "name": "مستر سمير ماث", "phone": "01022938802", "phones": ["01022938802"], "mapUrl": "", "link": "", "menu": "01022938802"}, {"id": 477, "type": "service", "category": "كوافيرات وتجميل", "name": "سنتر هدي بيوتي", "phone": "01092002975", "phones": ["01092002975"], "mapUrl": "", "link": "", "menu": "\"508 جيش\" • 01092002975"}, {"id": 478, "type": "service", "category": "كوافيرات وتجميل", "name": "بيوتي صالون روني", "phone": "01023456720", "phones": ["01023456720"], "mapUrl": "", "link": "", "menu": "\"أمام نادي 1\" • 01023456720"}, {"id": 479, "type": "service", "category": "كوافيرات وتجميل", "name": "كوافير مرام السوريه بيوتي", "phone": "01142527231", "phones": ["01142527231"], "mapUrl": "", "link": "", "menu": "01142527231"}, {"id": 480, "type": "service", "category": "كوافيرات وتجميل", "name": "بيوتي سنتر نيو ليدز", "phone": "01018880436", "phones": ["01018880436"], "mapUrl": "", "link": "", "menu": "01018880436"}, {"id": 481, "type": "service", "category": "كوافيرات وتجميل", "name": "كوافير ديفا \"الاستثماري\"", "phone": "01023456720", "phones": ["01023456720"], "mapUrl": "", "link": "", "menu": "رانيا:01023456720"}, {"id": 482, "type": "service", "category": "كوافيرات وتجميل", "name": "غاده شاكر \"الاستثماري\"", "phone": "01013941811", "phones": ["01013941811"], "mapUrl": "", "link": "", "menu": "01013941811"}, {"id": 483, "type": "service", "category": "كوافيرات وتجميل", "name": "كوافير اصاله", "phone": "01141219441", "phones": ["01141219441"], "mapUrl": "", "link": "", "menu": "01141219441"}, {"id": 484, "type": "service", "category": "كوافيرات وتجميل", "name": "نغم لعلاج وترميم الشعر", "phone": "01006837536", "phones": ["01006837536"], "mapUrl": "", "link": "", "menu": "\"118 شرطه بوابه الزهور أمام سور جيش\" • 01006837536"}, {"id": 485, "type": "service", "category": "كوافيرات وتجميل", "name": "شيماء المغربي رسم حنه", "phone": "01205678876", "phones": ["01205678876"], "mapUrl": "", "link": "", "menu": "01205678876"}, {"id": 486, "type": "service", "category": "كوافيرات وتجميل", "name": "رحمه رسم حنه", "phone": "01128495316", "phones": ["01128495316"], "mapUrl": "", "link": "", "menu": "01128495316"}, {"id": 487, "type": "service", "category": "الجهاز التنفيذي", "name": "العميد نضال", "phone": "01158712400", "phones": ["01158712400"], "mapUrl": "", "link": "", "menu": ""}, {"id": 488, "type": "service", "category": "الجهاز التنفيذي", "name": "جهاز التنفيذي", "phone": "01127757061", "phones": ["01127757061"], "mapUrl": "", "link": "", "menu": ""}, {"id": 489, "type": "service", "category": "الجهاز التنفيذي", "name": "طوارئ كوين", "phone": "01011096916", "phones": ["01011096916"], "mapUrl": "", "link": "", "menu": ""}, {"id": 490, "type": "service", "category": "الجهاز التنفيذي", "name": "المسئول عن زراعه", "phone": "01016330029", "phones": ["01016330029"], "mapUrl": "", "link": "", "menu": "سعد الجنايني: • 01016330029"}], "feedback": []};
+    let currentCategory = null;
+    let adminCategory = null;
+    let editingMode = null;
+
+    // ===== إضافات =====
+    const FAV_KEY = 'ferdous_favorites';
+    const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const safeUrl = u => /^https?:\/\//i.test(u || '') ? esc(u) : '';
+    function getFavs() { try { return JSON.parse(localStorage.getItem(FAV_KEY)) || []; } catch { return []; } }
+    function toggleFav(id) {
+      const f = getFavs(), k = String(id), i = f.indexOf(k);
+      if (i < 0) f.push(k); else f.splice(i, 1);
+      localStorage.setItem(FAV_KEY, JSON.stringify(f));
+      renderHome(); renderHomeResults();
+      if (currentCategory) renderCategoryPage();
+    }
+    function normalizeAr(s) {
+      return String(s || '').toLowerCase().replace(/[\u064B-\u065F\u0640]/g, '').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي')
+        .replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+    }
+    function matches(item, q) {
+      const hay = normalizeAr(`${item.name} ${item.category} ${getCategoryLabel(item.category)} ${item.menu} ${item.phone} ${(item.phones || []).join(' ')}`);
+      return normalizeAr(q).split(/\s+/).filter(Boolean).every(w => hay.includes(w));
+    }
+    function renderHomeResults() {
+      const q = (document.getElementById('homeSearchInput')?.value || '').trim();
+      const box = document.getElementById('homeResults');
+      document.getElementById('browseArea').classList.toggle('hidden', !!q);
+      if (!q) { box.innerHTML = ''; return; }
+      const found = state.items.filter(i => i.type !== 'group' && matches(i, q));
+      box.innerHTML = found.length
+        ? `<div class="section-title">${found.length} نتيجة</div>` + found.slice(0, 40).map(cardHTML).join('')
+        : '<div class="card">مفيش نتائج. جرب كلمة تانية.</div>';
+    }
+    function menuHTML(item) {
+      let main = String(item.menu || '').split('\nأرقام إضافية:')[0];
+      const missing = (item.phones || []).filter(p => !main.includes(p) && p !== item.phone);
+      if (missing.length) main += (main ? ' • ' : '') + missing.join(' • ');
+      if (!main || main.trim() === item.phone) return '';
+      const html = esc(main.split(' • ').join('\n')).replace(/(?<!\d)01\d{9}(?!\d)/g, n => {
+        const wa = getMobileWaNumber(n);
+        return `<span class="num"><a href="tel:${n}">📞 ${n}</a>${wa ? `<a class="w" target="_blank" rel="noopener" href="https://wa.me/${wa}">واتساب</a>` : ''}</span>`;
+      });
+      return `<div class="menu-box">${html}</div>`;
+    }
+    function shareItem(id) {
+      const i = state.items.find(x => String(x.id) === String(id));
+      if (!i) return;
+      const nums = [...new Set([i.phone, ...(i.phones || [])].filter(Boolean))];
+      const text = `${i.name}\n${getCategoryLabel(i.category)}\n${nums.join('\n')}${i.mapUrl ? '\n' + i.mapUrl : ''}\n\nمن دليل مدينة الفردوس`;
+      if (navigator.share) navigator.share({ text }).catch(() => {});
+      else window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank');
+    }
+
+    // ===== تحديث الدليل من data-2026.json =====
+    function contentOf(s) {
+      return JSON.stringify([
+        (s.items || []).filter(i => !i.local).map(i => [i.id, i.type, i.category, i.name, i.phone, i.mapUrl, i.link, i.menu].map(v => String(v ?? ''))),
+        (s.alerts || []).map(a => [String(a.id), a.title, a.text]),
+        s.categoryNames || {}, s.hiddenCategories || [], s.adminWhatsApp || '', s.pinHash || ''
+      ]);
+    }
+    function hashOf(s) { let h = 5381; for (const c of contentOf(s)) h = (h * 33 + c.charCodeAt(0)) >>> 0; return String(h); }
+    async function syncData() {
+      let remote;
+      try {
+        const res = await fetch('./data-2026.json', { cache: 'no-cache' });
+        if (!res.ok) return;
+        remote = await res.json();
+      } catch { return; }
+      if (!remote || !Array.isArray(remote.items) || !remote.items.length) return;
+      const h = hashOf(remote);
+      if (state.dataHash === h || state.skippedHash === h) return;
+      // الجروبات اللي المستخدم ضافها بنفسه تفضل موجودة
+      const known = new Set(DEFAULT_DATA.items.map(i => String(i.id)));
+      if (!state.dataHash) state.items.forEach(i => { if (i.type === 'group' && !known.has(String(i.id))) i.local = true; });
+      const edited = hashOf(state) !== (state.dataHash || hashOf(DEFAULT_DATA));
+      if (edited && hashOf(state) !== h && !confirm('فيه تحديث جديد للدليل. تحدّث؟ (تعديلاتك المحلية على الخدمات هتتمسح)')) {
+        state.skippedHash = h; saveData(state); return;
+      }
+      const mine = state.items.filter(i => i.local && !remote.items.some(r => r.type === 'group' && r.link === i.link));
+      state = {
+        items: remote.items.concat(mine), alerts: remote.alerts || [], categoryNames: remote.categoryNames || {},
+        hiddenCategories: remote.hiddenCategories || [], adminWhatsApp: remote.adminWhatsApp || '', pinHash: remote.pinHash || '',
+        feedback: state.feedback || [], dataHash: h
+      };
+      saveData(state); renderHome(); renderHomeResults();
+      if (currentCategory) renderCategoryPage();
+    }
+    function saveAdminWa(v) {
+      const n = getMobileWaNumber(v);
+      if (v.trim() && !n) return alert('اكتب رقم موبايل مصري صحيح');
+      state.adminWhatsApp = n; saveData(state);
+      alert('تم. صدّر ملف البيانات وارفعه عشان الرقم يوصل لكل السكان.');
+    }
+
+    const DEFAULT_PIN_HASH = pinHash('4827');
+    const ADMIN_KEY = 'ferdous_admin';
+    function pinHash(p) { let h = 5381; for (const c of 'ferdous:' + p) h = (h * 33 + c.charCodeAt(0)) >>> 0; return String(h); }
+    const isAdmin = () => true;
+    let taps = 0, tapTimer;
+    function adminTap() {
+      clearTimeout(tapTimer); tapTimer = setTimeout(() => taps = 0, 1500);
+      if (++taps < 5 || isAdmin()) return;
+      taps = 0;
+      const p = prompt('كود المدير');
+      if (p === null) return;
+      if (pinHash(p.trim()) !== (state.pinHash || DEFAULT_PIN_HASH)) return alert('الكود غلط');
+      localStorage.setItem(ADMIN_KEY, '1'); applyRole(); alert('تم فتح التعديل');
+    }
+    function lockAdmin() { localStorage.removeItem(ADMIN_KEY); applyRole(); goHome(); }
+    function changePin() {
+      const p = prompt('اكتب الكود الجديد (4 أرقام أو أكتر)');
+      if (p === null) return;
+      if (!/^\\d{4,}$/.test(p.trim())) return alert('الكود لازم 4 أرقام على الأقل');
+      state.pinHash = pinHash(p.trim()); saveData(state);
+      alert('تم. صدّر JSON وارفعه عشان الكود يتغير على كل الأجهزة.');
+    }
+    function applyRole() { document.body.classList.toggle('admin', isAdmin()); }
+
+    // ===== طلبات السكان =====
+    const REQ_KEY = 'ferdous_requests';
+    const clean = s => String(s ?? '').replace(/[<>"'`\\]/g, '').trim().slice(0, 300);
+    const REQ_TYPES = { add: '➕ إضافة خدمة', edit: '✏️ تعديل رقم', group: '💬 إضافة جروب', delgroup: '🗑️ حذف جروب' };
+    function getReqs() { try { return JSON.parse(localStorage.getItem(REQ_KEY)) || []; } catch { return []; } }
+    function setReqs(r) { localStorage.setItem(REQ_KEY, JSON.stringify(r)); renderReqs(); }
+    function addReq(code) {
+      try {
+        const bin = atob(code.replace(/-/g, '+').replace(/_/g, '/'));
+        const d = JSON.parse(new TextDecoder().decode(Uint8Array.from(bin, c => c.charCodeAt(0))));
+        if (!REQ_TYPES[d.t]) return false;
+        const r = {};
+        ['i', 't', 'name', 'phone', 'cat', 'link', 'note', 'by'].forEach(k => r[k] = clean(d[k]));
+        const list = getReqs();
+        if (!list.some(x => x.i === r.i)) setReqs([r, ...list]);
+        return true;
+      } catch { return false; }
+    }
+    function renderReqs() {
+      const list = getReqs();
+      document.getElementById('reqBox').innerHTML = list.length ? `<div class="section-title">🔔 طلبات مستنية موافقتك (${list.length})</div>` + list.map((r, n) => `
+        <div class="card">
+          <strong>${REQ_TYPES[r.t]}</strong>
+          <div class="menu-box">${[r.name, r.phone, r.cat, r.link, r.note, r.by && 'من: ' + r.by].filter(Boolean).map(esc).join('<br>')}</div>
+          <div class="actions">
+            <button type="button" class="btn btn-call" onclick="approveReq(${n})">✅ موافقة</button>
+            <button type="button" class="btn btn-danger" onclick="dropReq(${n})">❌ رفض</button>
+          </div>
+        </div>`).join('') : '';
+    }
+    function dropReq(n) { const l = getReqs(); l.splice(n, 1); setReqs(l); }
+    function approveReq(n) {
+      const r = getReqs()[n];
+      if (!r) return;
+      if (r.t === 'add') {
+        if (!r.name) return alert('الطلب ناقص الاسم');
+        state.items.push({ id: Date.now(), type: 'service', category: r.cat || 'أخرى', name: r.name, phone: r.phone, phones: r.phone ? [r.phone] : [], mapUrl: '', link: '', menu: r.note });
+      } else if (r.t === 'edit') {
+        const it = state.items.find(i => i.type !== 'group' && normalizeAr(i.name) === normalizeAr(r.name));
+        if (!it) return alert('مش لاقي خدمة بالاسم ده، عدّلها يدوي من الإعدادات');
+        if (r.phone) {
+          const old = it.phone;
+          if (old) it.menu = String(it.menu || '').split(old).join(r.phone);
+          it.phones = [...new Set([r.phone, ...(it.phones || []).filter(p => p !== old)])];
+          it.phone = r.phone;
+        }
+        if (r.note) it.menu = [it.menu, r.note].filter(Boolean).join(' • ');
+      } else {
+        const norm = normalizeGroupLink(r.link);
+        const found = state.items.some(i => i.type === 'group' && normalizeGroupLink(i.link) === norm);
+        if (!/^https?:\/\//i.test(r.link)) return alert('الطلب مفيهوش رابط صحيح');
+        if (r.t === 'delgroup') {
+          if (!found) return alert('مفيش جروب بالرابط ده');
+          state.items = state.items.filter(i => !(i.type === 'group' && normalizeGroupLink(i.link) === norm));
+        } else {
+          if (found) return alert('الجروب ده موجود بالفعل');
+          state.items.unshift({ id: Date.now(), type: 'group', category: 'توصيل ودليفري', name: r.name || 'جروب واتساب', phone: '', mapUrl: '', link: r.link, menu: r.note });
+        }
+      }
+      saveData(state); dropReq(n); renderHome();
+      alert('تم ✅ ما تنساش «تصدير JSON» وترفعه عشان يظهر للناس');
+    }
+    function pasteReq() {
+      const el = document.getElementById('reqPaste'), m = el.value.match(/#req=([\w-]+)/);
+      if (!m || !addReq(m[1])) return alert('الصق رسالة الطلب كلها زي ما وصلتك');
+      el.value = ''; goHome();
+    }
+    function shareRequestLink() {
+      if (!state.adminWhatsApp) return alert('اكتب رقم واتسابك الأول في الخانة اللي فوق');
+      const url = new URL('request.html?to=' + state.adminWhatsApp, location.href.split('#')[0]).href;
+      const text = 'لو عايز تضيف أو تعدّل حاجة في دليل الفردوس ابعت طلبك من هنا:\n' + url;
+      if (navigator.share) navigator.share({ text }).catch(() => {});
+      else window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank');
+    }
+    function readHash() {
+      const m = location.hash.match(/^#req=([\w-]+)/);
+      if (!m) return;
+      if (!addReq(m[1])) alert('رابط الطلب مش سليم');
+      history.replaceState(null, '', location.pathname + location.search);
+      goHome();
+    }
+    // ===== تعديل الجروبات =====
+    function editGroup(id) {
+      const g = state.items.find(i => String(i.id) === String(id));
+      if (!g) return;
+      const name = prompt('اسم الجروب', g.name); if (name === null) return;
+      const link = prompt('رابط الجروب', g.link); if (link === null) return;
+      if (!/^https?:\/\//i.test(link.trim())) return alert('الرابط لازم يبدأ بـ https://');
+      const menu = prompt('الوصف', g.menu || ''); if (menu === null) return;
+      g.name = clean(name) || g.name; g.link = link.trim().replace(/[<>"'` ]/g, ''); g.menu = clean(menu);
+      saveData(state); renderGroups();
+    }
+
+    function updateClock() {
+      const now = new Date();
+      const dateStr = now.toLocaleDateString('ar-EG', {
+        weekday: 'short', year: 'numeric', month: 'short', day: 'numeric'
+      });
+      const timeStr = now.toLocaleTimeString('ar-EG', {
+        hour: '2-digit', minute: '2-digit', second: '2-digit'
+      });
+      const dEl = document.getElementById('liveDate');
+      const tEl = document.getElementById('liveTime');
+      if (dEl) dEl.textContent = dateStr;
+      if (tEl) tEl.textContent = timeStr;
+    }
+
+    function getCategoryLabel(key) {
+      return (state.categoryNames && state.categoryNames[key]) ? state.categoryNames[key] : key;
+    }
+
+    function allCategories(includeHidden = true) {
+      const base = SERVICE_TILES.filter(t => t.key !== 'الكل').map(t => t.key);
+      if (includeHidden) return base;
+      const hidden = new Set(state.hiddenCategories || []);
+      return base.filter(k => !hidden.has(k));
+    }
+
+    function getHomeTiles() {
+      const servicesOnly = state.items.filter(i => i.type !== 'group');
+      const hidden = new Set(state.hiddenCategories || []);
+      return SERVICE_TILES.filter(t => {
+        if (hidden.has(t.key)) return false;
+        if (t.key === 'الكل') return servicesOnly.length > 0;
+        const count = servicesOnly.filter(i => i.category === t.key).length;
+        return count > 0;
+      });
+    }
+
+    function populateAdminCategories(selected = null) {
+      const cats = allCategories();
+      const sel = document.getElementById('fCategory');
+      sel.innerHTML = cats.map(c => `<option value="${c}">${c}</option>`).join('');
+      if (selected && cats.includes(selected)) sel.value = selected;
+
+      const fbSel = document.getElementById('fbCategory');
+      if (fbSel) {
+        fbSel.innerHTML = cats.map(c => `<option value="${c}">${c}</option>`).join('');
+      }
+    }
+
+    function loadData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : structuredClone(DEFAULT_DATA);
+        parsed.feedback = Array.isArray(parsed.feedback) ? parsed.feedback : [];
+        parsed.hiddenCategories = Array.isArray(parsed.hiddenCategories) ? parsed.hiddenCategories : [];
+        parsed.categoryNames = (parsed.categoryNames && typeof parsed.categoryNames === 'object') ? parsed.categoryNames : {};
+        return parsed;
+      } catch {
+        return structuredClone(DEFAULT_DATA);
+      }
+    }
+
+    function saveData(data) { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); }
+    let state = loadData();
+
+    function showSection(secId) {
+      document.querySelectorAll('main > section').forEach(s => s.classList.add('hidden'));
+      document.getElementById(secId).classList.remove('hidden');
+      const isSub = secId === 'tab-category' || secId === 'tab-feedback';
+      document.getElementById('backToHomeBtn').classList.toggle('hidden', !isSub);
+      document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
+      if (secId === 'tab-home' || secId === 'tab-category') document.querySelector('.nav button[data-tab="home"]')?.classList.add('active');
+      if (secId === 'tab-feedback') document.querySelector('.nav button[data-tab="feedback"]')?.classList.add('active');
+      if (secId === 'tab-groups') document.querySelector('.nav button[data-tab="groups"]')?.classList.add('active');
+      if (secId === 'tab-admin') document.querySelector('.nav button[data-tab="admin"]')?.classList.add('active');
+    }
+
+    function goHome() {
+      currentCategory = null;
+      document.getElementById('headerTitle').textContent = '🏘️ دليل مدينة الفردوس 2026';
+      document.getElementById('headerSub').textContent = 'كل خدمات المدينة • أرقام التليفونات • اللوكيشن للأدمن • جروبات';
+      showSection('tab-home');
+      renderHome();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function switchTab(tab, btn) {
+      if (tab === 'home') return goHome();
+      if (tab === 'admin' && !isAdmin()) return;
+      currentCategory = null;
+      document.getElementById('headerTitle').textContent = '🏘️ دليل مدينة الفردوس 2026';
+      showSection('tab-' + tab);
+      if (tab === 'feedback') renderFeedbackList();
+      if (tab === 'groups') renderGroups();
+      if (tab === 'admin') {
+        adminCategory = null;
+        document.getElementById('adminHomeView').classList.remove('hidden');
+        document.getElementById('adminCategoryView').classList.add('hidden');
+        renderAdminIcons();
+        document.getElementById('adminWa').value = (state.adminWhatsApp || '').replace(/^2/, '');
+      }
+    }
+
+    function openFeedbackPage() {
+      document.getElementById('headerTitle').textContent = '📝 ملاحظات العملاء';
+      document.getElementById('headerSub').textContent = 'إرسال تعديل أو استفسار للإدارة';
+      showSection('tab-feedback');
+      renderFeedbackList();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function submitFeedback() {
+      const type = document.getElementById('fbType').value;
+      const name = document.getElementById('fbName').value.trim() || 'عميل الفردوس';
+      const phone = document.getElementById('fbPhone').value.trim();
+      const category = document.getElementById('fbCategory').value;
+      const message = document.getElementById('fbMessage').value.trim();
+      if (!message) return alert('اكتب الملاحظة أو الاستفسار أولاً');
+
+      state.feedback.unshift({
+        id: Date.now(),
+        type,
+        name,
+        phone,
+        category,
+        message,
+        createdAt: new Date().toLocaleString('ar-EG')
+      });
+      saveData(state);
+      document.getElementById('fbName').value = '';
+      document.getElementById('fbPhone').value = '';
+      document.getElementById('fbMessage').value = '';
+      renderHome();
+      renderFeedbackList();
+      const msg = `ملاحظة من دليل الفردوس\nالنوع: ${type}\nالقسم: ${category}\nالاسم: ${name}${phone ? '\nالهاتف: ' + phone : ''}\n\n${message}`;
+      window.open('https://wa.me/' + (state.adminWhatsApp || '') + '?text=' + encodeURIComponent(msg), '_blank');
+    }
+
+    function deleteFeedback(id) {
+      if (!confirm('حذف هذه الملاحظة؟')) return;
+      state.feedback = state.feedback.filter(f => String(f.id) !== String(id));
+      saveData(state);
+      renderHome();
+      renderFeedbackList();
+    }
+
+    function renderFeedbackList() {
+      const box = document.getElementById('feedbackList');
+      if (!box) return;
+      const list = state.feedback || [];
+      box.innerHTML = list.length ? list.map(f => `
+        <div class="admin-item-row">
+          <div class="admin-item-info">
+            <strong>${f.name} <span class="badge note">${f.type}</span></strong>
+            <span>${f.category}${f.phone ? ' • ' + f.phone : ''} • ${f.createdAt || ''}</span>
+            <div class="menu-box">${f.message}</div>
+          </div>
+          <button type="button" class="btn btn-danger" style="padding:6px 10px;" onclick="deleteFeedback('${f.id}')">🗑️ حذف</button>
+        </div>
+      `).join('') : `<div style="color:var(--muted);">لا توجد ملاحظات مسجلة حتى الآن.</div>`;
+    }
+
+    function openCategory(catKey) {
+      currentCategory = catKey;
+      const tile = SERVICE_TILES.find(t => t.key === catKey);
+      const label = catKey === 'الكل' ? getCategoryLabel('الكل') : (catKey === 'نتائج البحث' ? catKey : getCategoryLabel(catKey));
+      document.getElementById('headerTitle').textContent = `${tile ? tile.icon + ' ' : ''}${label}`;
+      document.getElementById('headerSub').textContent = 'اضغط ← الرئيسية للعودة إلى صفحة الأيقونات';
+      document.getElementById('catSearchInput').value = '';
+      showSection('tab-category');
+      renderCategoryPage();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openSearchCategory() {
+      const q = (document.getElementById('homeSearchInput')?.value || '').trim();
+      if (!q) return;
+      currentCategory = 'نتائج البحث';
+      document.getElementById('headerTitle').textContent = `🔎 بحث: ${q}`;
+      document.getElementById('catSearchInput').value = q;
+      showSection('tab-category');
+      renderCategoryPage();
+    }
+
+    function renderHome() {
+      document.getElementById('alerts-area').innerHTML = (state.alerts || []).map(a =>
+        `<div class="alert-box"><strong>📢 ${a.title}:</strong> ${a.text}</div>`
+      ).join('');
+      const servicesOnly = state.items.filter(i => i.type !== 'group');
+      const box = document.getElementById('serviceIconsGrid');
+      const fbTile = `
+        <button type="button" class="service-tile feedback-tile" onclick="openFeedbackPage()">
+          <span class="icon">📝</span>
+          <span class="label">ملاحظات العملاء</span>
+          <span class="count">${(state.feedback || []).length} ملاحظة</span>
+        </button>
+      `;
+      const visibleTiles = getHomeTiles();
+      const catTiles = visibleTiles.map(t => {
+        const count = t.key === 'الكل' ? servicesOnly.length : servicesOnly.filter(i => i.category === t.key).length;
+        const label = getCategoryLabel(t.key);
+        return `
+          <button type="button" class="service-tile ${t.emergency ? 'emergency' : ''}" onclick="openCategory('${t.key.replace(/'/g, "\\'")}')">
+            <span class="icon">${t.icon}</span>
+            <span class="label">${label}</span>
+            <span class="count">${count} خدمة</span>
+          </button>
+        `;
+      }).join('');
+      const favCount = servicesOnly.filter(i => getFavs().includes(String(i.id))).length;
+      const favTile = `<button type="button" class="service-tile fav-tile" onclick="openCategory('المفضلة')"><span class="icon">⭐</span><span class="label">المفضلة</span><span class="count">${favCount} خدمة</span></button>`;
+      box.innerHTML = favTile + catTiles + fbTile;
+    }
+
+    function renderCategoryPage() {
+      const q = (document.getElementById('catSearchInput')?.value || '').trim().toLowerCase();
+      const base = state.items.filter(i => i.type !== 'group');
+      const favs = getFavs();
+      const filtered = base.filter(item => {
+        const matchCat = currentCategory === 'المفضلة' ? favs.includes(String(item.id))
+          : (!currentCategory || currentCategory === 'الكل') ? true : item.category === currentCategory;
+        return matchCat && (!q || matches(item, q));
+      });
+      document.getElementById('catPageTitle').textContent = getCategoryLabel(currentCategory || 'الكل');
+      document.getElementById('catPageCount').textContent = `${filtered.length} خدمة متاحة`;
+      document.getElementById('catItemsList').innerHTML = filtered.length
+        ? filtered.map(cardHTML).join('')
+        : `<div class="card">${currentCategory === 'المفضلة' ? 'دوس ☆ على أي خدمة عشان تضيفها هنا.' : 'لا توجد نتائج مطابقة في هذا القسم.'}</div>`;
+    }
+
+    function normalizeGroupLink(url) {
+      return (url || '').trim().replace(/\/+$/, '').toLowerCase();
+    }
+
+    function addGroupByLink() {
+      const name = (document.getElementById('grpNameInput')?.value || '').trim();
+      const link = (document.getElementById('grpLinkInput')?.value || '').trim();
+      const menu = (document.getElementById('grpNoteInput')?.value || '').trim() || 'جروب مضاف بالرابط';
+      if (!link) return alert('اكتب رابط الجروب أولاً');
+      if (!/^https?:\/\//i.test(link)) return alert('الرابط يجب أن يبدأ بـ http:// أو https://');
+
+      const norm = normalizeGroupLink(link);
+      const exists = state.items.some(i => i.type === 'group' && normalizeGroupLink(i.link) === norm);
+      if (exists) return alert('هذا الرابط مضاف بالفعل في قائمة الجروبات');
+
+      state.items.unshift({
+        id: Date.now(),
+        type: 'group',
+        category: 'توصيل ودليفري',
+        name: name || 'جروب واتساب',
+        phone: '',
+        mapUrl: '',
+        link,
+        menu
+      });
+      saveData(state);
+      document.getElementById('grpNameInput').value = '';
+      document.getElementById('grpLinkInput').value = '';
+      document.getElementById('grpNoteInput').value = '';
+      renderGroups();
+      alert('تمت إضافة الجروب بنجاح');
+    }
+
+    function removeGroupByLink() {
+      const inputEl = document.getElementById('grpRemoveLinkInput');
+      const raw = (inputEl?.value || '').trim();
+      if (!raw) return alert('الصق رابط الجروب المراد إلغاؤه أولاً');
+      const norm = normalizeGroupLink(raw);
+
+      const beforeCount = state.items.length;
+      state.items = state.items.filter(i => !(i.type === 'group' && normalizeGroupLink(i.link) === norm));
+      if (state.items.length === beforeCount) {
+        return alert('لم يتم العثور على جروب بهذا الرابط');
+      }
+      saveData(state);
+      inputEl.value = '';
+      renderGroups();
+      alert('تم إلغاء الجروب بنجاح');
+    }
+
+    function deleteGroup(id) {
+      if (!confirm('متأكد من إلغاء هذا الجروب؟')) return;
+      state.items = state.items.filter(i => String(i.id) !== String(id));
+      saveData(state);
+      renderGroups();
+    }
+
+    function renderGroups() {
+      const groups = state.items.filter(item => item.type === 'group');
+      document.getElementById('groupsList').innerHTML = groups.length
+        ? groups.map(g => `
+          <div class="card">
+            <div class="card-top">
+              <div>
+                <strong>${g.name}</strong>
+                <div style="font-size:.82rem;color:var(--muted);margin-top:3px;word-break:break-all;">${g.link || 'بدون رابط'}</div>
+              </div>
+              <span class="badge">جروب</span>
+            </div>
+            ${g.menu ? `<div class="menu-box">${g.menu}</div>` : ''}
+            <div class="actions">
+              ${g.link ? `<a class="btn btn-wa" target="_blank" rel="noopener" href="${g.link}">🔗 فتح الجروب</a>` : ''}
+              <button type="button" class="btn btn-light admin-only" onclick="editGroup('${g.id}')">✏️ تعديل</button>
+              <button type="button" class="btn btn-danger admin-only" onclick="deleteGroup('${g.id}')">🗑️ إلغاء</button>
+            </div>
+          </div>
+        `).join('') : `<div class="card">لا توجد جروبات مضافة بعد.</div>`;
+    }
+
+    function getMobileWaNumber(phone) {
+      const clean = (phone || '').replace(/\D/g, '');
+      if (/^01[0125]\d{8}$/.test(clean)) return '2' + clean;
+      if (/^201[0125]\d{8}$/.test(clean)) return clean;
+      return '';
+    }
+
+    function cardHTML(item) {
+      const cleanPhone = (item.phone || '').replace(/\D/g, '');
+      const waPhone = getMobileWaNumber(item.phone);
+      const isEmergency = item.category === 'أرقام طوارئ ونجدة';
+      const hasLoc = Boolean(item.mapUrl && item.mapUrl.trim());
+      const fav = getFavs().includes(String(item.id));
+      return `
+        <div class="card">
+          <div class="card-top">
+            <div>
+              <strong>${esc(item.name)}</strong>
+              <div style="font-size:.82rem;color:var(--muted);margin-top:3px;">${esc(item.phone || (hasLoc ? 'متاح عبر اللوكيشن' : ''))}</div>
+              <span class="badge ${isEmergency ? 'emergency' : ''}">${esc(getCategoryLabel(item.category))}</span>
+            </div>
+            <button type="button" class="fav" onclick="toggleFav('${item.id}')" aria-label="المفضلة">${fav ? '⭐' : '☆'}</button>
+          </div>
+          ${menuHTML(item)}
+          <div class="actions">
+            ${cleanPhone ? `<a class="btn btn-call" href="tel:${cleanPhone}">📞 اتصال</a>` : ''}
+            ${waPhone ? `<a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/${waPhone}">💬 واتساب</a>` : ''}
+            ${hasLoc && safeUrl(item.mapUrl) ? `<a class="btn btn-map" target="_blank" rel="noopener" href="${safeUrl(item.mapUrl)}">🗺️ فتح اللوكيشن</a>` : ''}
+            ${safeUrl(item.link) ? `<a class="btn btn-wa" target="_blank" rel="noopener" href="${safeUrl(item.link)}">🔗 فتح الرابط</a>` : ''}
+            <button type="button" class="btn btn-light" onclick="shareItem('${item.id}')">📤 مشاركة</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAdminIcons() {
+      const box = document.getElementById('adminIconsGrid');
+      const tiles = [
+        { key: 'ملاحظات العملاء', label: 'ملاحظات العملاء', icon: '📝', count: (state.feedback || []).length },
+        { key: 'تنبيهات', label: 'التنبيهات', icon: '📢', count: (state.alerts || []).length },
+        { key: 'جروبات', label: 'الجروبات', icon: '💬', count: state.items.filter(i => i.type === 'group').length },
+        ...SERVICE_TILES.filter(t => t.key !== 'الكل').map(t => ({
+          key: t.key, label: t.label, icon: t.icon,
+          count: state.items.filter(i => i.type !== 'group' && i.category === t.key).length
+        }))
+      ];
+      const hidden = new Set(state.hiddenCategories || []);
+      box.innerHTML = tiles.map(t => {
+        const isHidden = hidden.has(t.key);
+        const label = (t.key === 'ملاحظات العملاء' || t.key === 'تنبيهات' || t.key === 'جروبات') ? t.label : getCategoryLabel(t.key);
+        return `
+          <button type="button" class="service-tile" style="${isHidden ? 'opacity:.6;border-style:dashed;' : ''}" onclick="openAdminCategory('${t.key.replace(/'/g, "\\'")}')">
+            <span class="icon">${t.icon}</span>
+            <span class="label">${label}</span>
+            <span class="count">${isHidden ? 'ملغاة • ' : ''}${t.count} عنصر</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function openAdminCategory(catKey) {
+      if (catKey === 'ملاحظات العملاء') {
+        openFeedbackPage();
+        return;
+      }
+      adminCategory = catKey;
+      cancelEdit();
+      document.getElementById('adminHomeView').classList.add('hidden');
+      document.getElementById('adminCategoryView').classList.remove('hidden');
+      const isServiceCat = !['تنبيهات', 'جروبات', 'ملاحظات العملاء'].includes(catKey);
+      const renameBtn = document.getElementById('renameCatBtn');
+      const hideBtn = document.getElementById('toggleHideCatBtn');
+      if (renameBtn) renameBtn.classList.toggle('hidden', !isServiceCat);
+      if (hideBtn) {
+        hideBtn.classList.toggle('hidden', !isServiceCat);
+        const isHidden = (state.hiddenCategories || []).includes(catKey);
+        hideBtn.textContent = isHidden ? '♻️ استعادة القائمة' : '🚫 إلغاء القائمة';
+      }
+      const label = isServiceCat ? getCategoryLabel(catKey) : catKey;
+      document.getElementById('adminCatTitle').textContent = `تعديل قسم: ${label}`;
+      if (catKey === 'تنبيهات') {
+        document.getElementById('fType').value = 'alert';
+      } else if (catKey === 'جروبات') {
+        document.getElementById('fType').value = 'group';
+        populateAdminCategories('توصيل ودليفري');
+      } else {
+        document.getElementById('fType').value = 'service';
+        populateAdminCategories(catKey);
+      }
+      document.getElementById('adminSearch').value = '';
+      renderAdminCategoryItems();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function backToAdminIcons() {
+      adminCategory = null;
+      cancelEdit();
+      document.getElementById('adminCategoryView').classList.add('hidden');
+      document.getElementById('adminHomeView').classList.remove('hidden');
+      renderAdminIcons();
+    }
+
+    function moveItemCategory(id, newCat) {
+      const item = state.items.find(x => String(x.id) === String(id));
+      if (!item || !newCat) return;
+      item.category = newCat;
+      saveData(state);
+      renderHome();
+      renderAdminCategoryItems();
+    }
+
+    function useCurrentGPS() {
+      if (!navigator.geolocation) return alert('المتصفح لا يدعم تحديد الموقع');
+      navigator.geolocation.getCurrentPosition(
+        (pos) => document.getElementById('fMapUrl').value = `https://maps.google.com/?q=${pos.coords.latitude},${pos.coords.longitude}`,
+        () => alert('تعذر الوصول للموقع الحالي، يمكنك لصق رابط الخرائط يدوياً.')
+      );
+    }
+
+    function renameCurrentCategory() {
+      if (!adminCategory || ['تنبيهات', 'جروبات', 'ملاحظات العملاء'].includes(adminCategory)) return;
+      const currentLabel = getCategoryLabel(adminCategory);
+      const nextName = prompt('اكتب الاسم الجديد للقائمة:', currentLabel);
+      if (nextName === null) return;
+      const trimmed = nextName.trim();
+      if (!trimmed) return alert('الاسم لا يمكن أن يكون فارغاً');
+      state.categoryNames = state.categoryNames || {};
+      state.categoryNames[adminCategory] = trimmed;
+      saveData(state);
+      document.getElementById('adminCatTitle').textContent = `تعديل قسم: ${trimmed}`;
+      renderHome();
+      renderAdminIcons();
+      alert('تم تحديث اسم القائمة');
+    }
+
+    function toggleHideCurrentCategory() {
+      if (!adminCategory || ['تنبيهات', 'جروبات', 'ملاحظات العملاء'].includes(adminCategory)) return;
+      state.hiddenCategories = state.hiddenCategories || [];
+      const idx = state.hiddenCategories.indexOf(adminCategory);
+      if (idx === -1) {
+        if (!confirm('متأكد من إلغاء هذه القائمة من الواجهة؟')) return;
+        state.hiddenCategories.push(adminCategory);
+        saveData(state);
+        renderHome();
+        backToAdminIcons();
+        alert('تم إلغاء القائمة');
+      } else {
+        state.hiddenCategories.splice(idx, 1);
+        saveData(state);
+        renderHome();
+        openAdminCategory(adminCategory);
+        alert('تمت استعادة القائمة');
+      }
+    }
+
+    // يقبل رسالة مشاركة كاملة من خرائط جوجل أو إحداثيات أو رابط من غير https
+    function fixMapUrl(v) {
+      v = v.trim();
+      if (!v) return '';
+      const url = v.match(/https?:\/\/\S+/i);
+      if (url) return url[0];
+      if (/^-?\d+(\.\d+)?\s*,\s*-?\d+(\.\d+)?$/.test(v)) return 'https://maps.google.com/?q=' + v.replace(/\s/g, '');
+      return /^(maps\.|goo\.gl|www\.google\.)/i.test(v) ? 'https://' + v : v;
+    }
+
+    function saveForm() {
+      const type = document.getElementById('fType').value;
+      const name = document.getElementById('fName').value.trim();
+      const category = document.getElementById('fCategory').value;
+      const phone = document.getElementById('fPhone').value.trim();
+      const mapUrl = fixMapUrl(document.getElementById('fMapUrl').value);
+      const link = document.getElementById('fLink').value.trim();
+      const menu = document.getElementById('fMenu').value.trim();
+      if (!name) return alert('اكتب الاسم أولاً');
+
+      if (editingMode) {
+        if (editingMode.kind === 'alert') {
+          const idx = state.alerts.findIndex(a => String(a.id) === String(editingMode.id));
+          if (idx !== -1) state.alerts[idx] = { id: editingMode.id, title: name, text: menu || 'تنبيه جديد' };
+        } else {
+          const idx = state.items.findIndex(i => String(i.id) === String(editingMode.id));
+          if (idx !== -1) state.items[idx] = { id: editingMode.id, type, category, name, phone, mapUrl, link, menu };
+        }
+        saveData(state); cancelEdit(); alert('تم تحديث البيانات بنجاح');
+      } else {
+        if (type === 'alert') state.alerts.unshift({ id: Date.now(), title: name, text: menu || 'تنبيه جديد' });
+        else state.items.unshift({ id: Date.now(), type, category, name, phone, mapUrl, link, menu });
+        saveData(state);
+        ['fName', 'fPhone', 'fMapUrl', 'fLink', 'fMenu'].forEach(id => document.getElementById(id).value = '');
+        alert('تم الحفظ في الدليل بنجاح');
+      }
+      renderHome(); renderAdminCategoryItems();
+    }
+
+    function startEditItem(id) {
+      const item = state.items.find(x => String(x.id) === String(id));
+      if (!item) return;
+      editingMode = { kind: 'item', id: item.id };
+      populateAdminCategories(item.category);
+      document.getElementById('fType').value = item.type || 'service';
+      document.getElementById('fName').value = item.name || '';
+      document.getElementById('fCategory').value = item.category || allCategories()[0];
+      document.getElementById('fPhone').value = item.phone || '';
+      document.getElementById('fMapUrl').value = item.mapUrl || '';
+      document.getElementById('fLink').value = item.link || '';
+      document.getElementById('fMenu').value = item.menu || '';
+      document.getElementById('formHeading').textContent = '✏️ تعديل شامل للعنصر';
+      document.getElementById('editBannerText').textContent = `جاري تعديل: ${item.name}`;
+      document.getElementById('editBanner').classList.remove('hidden');
+      document.getElementById('saveBtn').textContent = 'حفظ التعديلات';
+      document.getElementById('cancelEditBtn').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function startEditAlert(id) {
+      const a = state.alerts.find(x => String(x.id) === String(id));
+      if (!a) return;
+      editingMode = { kind: 'alert', id: a.id };
+      document.getElementById('fType').value = 'alert';
+      document.getElementById('fName').value = a.title || '';
+      document.getElementById('fMenu').value = a.text || '';
+      document.getElementById('formHeading').textContent = '✏️ تعديل تنبيه';
+      document.getElementById('editBannerText').textContent = `جاري تعديل التنبيه: ${a.title}`;
+      document.getElementById('editBanner').classList.remove('hidden');
+      document.getElementById('saveBtn').textContent = 'حفظ التعديلات';
+      document.getElementById('cancelEditBtn').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function cancelEdit() {
+      editingMode = null;
+      ['fName', 'fPhone', 'fMapUrl', 'fLink', 'fMenu'].forEach(id => document.getElementById(id).value = '');
+      document.getElementById('formHeading').textContent = '➕ إضافة / تعديل عنصر';
+      document.getElementById('editBanner').classList.add('hidden');
+      document.getElementById('saveBtn').textContent = 'حفظ في الدليل';
+      document.getElementById('cancelEditBtn').classList.add('hidden');
+    }
+
+    function deleteItem(id) {
+      if (!confirm('متأكد من حذف هذا العنصر؟')) return;
+      state.items = state.items.filter(x => String(x.id) !== String(id));
+      saveData(state); renderHome(); renderAdminCategoryItems();
+    }
+
+    function deleteAlert(id) {
+      if (!confirm('متأكد من حذف هذا التنبيه؟')) return;
+      state.alerts = state.alerts.filter(x => String(x.id) !== String(id));
+      saveData(state); renderHome(); renderAdminCategoryItems();
+    }
+
+    function renderAdminCategoryItems() {
+      const box = document.getElementById('adminItemsList');
+      const card = document.getElementById('adminItemsCard');
+      if (!box || !adminCategory) return;
+      const q = (document.getElementById('adminSearch')?.value || '').trim().toLowerCase();
+      const cats = allCategories();
+
+      if (adminCategory === 'تنبيهات') {
+        const allAlerts = state.alerts || [];
+        const rows = allAlerts.filter(a => !q || `${a.title} ${a.text}`.toLowerCase().includes(q));
+        document.getElementById('adminCatCount').textContent = `${rows.length} تنبيه`;
+        if (card) card.classList.toggle('hidden', allAlerts.length === 0);
+        box.innerHTML = rows.map(a => `
+          <div class="admin-item-row">
+            <div class="admin-item-info"><strong>📢 ${a.title}</strong><span>${a.text}</span></div>
+            <div class="actions" style="margin-top:0;">
+              <button type="button" class="btn btn-light" style="padding:6px 10px;" onclick="startEditAlert('${a.id}')">✏️ تعديل</button>
+              <button type="button" class="btn btn-danger" style="padding:6px 10px;" onclick="deleteAlert('${a.id}')">🗑️ حذف</button>
+            </div>
+          </div>
+        `).join('') || `<div style="color:var(--muted);">لا توجد تنبيهات مطابقة.</div>`;
+        return;
+      }
+
+      const baseList = state.items.filter(i => {
+        if (adminCategory === 'جروبات') return i.type === 'group';
+        return i.type !== 'group' && i.category === adminCategory;
+      });
+      const list = baseList.filter(i => !q || `${i.name} ${i.phone} ${i.menu}`.toLowerCase().includes(q));
+
+      document.getElementById('adminCatCount').textContent = `${list.length} عنصر`;
+      if (card) card.classList.toggle('hidden', baseList.length === 0);
+      box.innerHTML = list.map(i => `
+        <div class="admin-item-row">
+          <div class="admin-item-info">
+            <strong>${i.name}</strong>
+            <span>${i.category}${i.phone ? ' • ' + i.phone : ''}${i.mapUrl ? ' • 📍 لوكيشن' : ''}</span>
+          </div>
+          <div class="actions" style="margin-top:0;">
+            <select class="move-select" title="نقل إلى قسم آخر" onchange="moveItemCategory('${i.id}', this.value)">
+              ${cats.map(c => `<option value="${c}" ${c === i.category ? 'selected' : ''}>نقل إلى: ${c}</option>`).join('')}
+            </select>
+            <button type="button" class="btn btn-light" style="padding:6px 10px;" onclick="startEditItem('${i.id}')">✏️ تعديل</button>
+            <button type="button" class="btn btn-danger" style="padding:6px 10px;" onclick="deleteItem('${i.id}')">🗑️ حذف</button>
+          </div>
+        </div>
+      `).join('') || `<div style="color:var(--muted);">لا توجد عناصر مطابقة في هذا القسم.</div>`;
+    }
+
+    function exportJSON() {
+      const { feedback, dataHash, skippedHash, ...pub } = state;
+      pub.items = pub.items.map(({ local, ...i }) => i);
+      const blob = new Blob([JSON.stringify(pub, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = 'data-2026.json'; a.click(); URL.revokeObjectURL(url);
+    }
+
+    function importJSON(e) {
+      const file = e.target.files[0]; if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const data = JSON.parse(reader.result);
+          if (!Array.isArray(data.items)) throw new Error('bad');
+          data.feedback = state.feedback || [];
+          data.alerts = data.alerts || [];
+          state = data;
+          saveData(state); renderHome(); renderAdminIcons(); alert('تم استيراد البيانات');
+        }
+        catch { alert('ملف JSON غير صالح'); }
+      };
+      reader.readAsText(file);
+    }
+
+    function resetDemo() {
+      if (!confirm('استعادة بيانات دليل الفردوس 2026؟')) return;
+      state = structuredClone(DEFAULT_DATA); saveData(state); renderHome(); renderAdminIcons();
+    }
+
+    populateAdminCategories();
+    updateClock();
+    setInterval(updateClock, 1000);
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
+    applyRole();
+    renderHome();
+    state.items.forEach(i => delete i.local);
+    syncData();
+    renderReqs(); readHash();
+    window.addEventListener('hashchange', readHash);
+  </script>
+</body>
+</html>
